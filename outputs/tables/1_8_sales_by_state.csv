@@ -1,0 +1,28 @@
+﻿state_code,state_name,region,delivered_orders,merchandise_sales,sales_share_percent,cumulative_share_percent,average_order_value
+SP,São Paulo,Southeast,40501,5067633.16,38.33,38.33,125.12
+RJ,Rio de Janeiro,Southeast,12350,1759651.13,13.31,51.64,142.48
+MG,Minas Gerais,Southeast,11354,1552481.83,11.74,63.38,136.73
+RS,Rio Grande do Sul,South,5345,728897.47,5.51,68.89,136.37
+PR,Paraná,South,4923,666063.51,5.04,73.93,135.3
+SC,Santa Catarina,South,3546,507012.13,3.83,77.77,142.98
+BA,Bahia,Northeast,3256,493584.14,3.73,81.5,151.59
+DF,Distrito Federal,Central-West,2080,296498.41,2.24,83.74,142.55
+GO,Goiás,Central-West,1957,282836.7,2.14,85.88,144.53
+ES,Espírito Santo,Southeast,1995,268643.45,2.03,87.91,134.66
+PE,Pernambuco,Northeast,1593,251889.49,1.91,89.82,158.12
+CE,Ceará,Northeast,1279,219757.38,1.66,91.48,171.82
+PA,Pará,North,946,174470.59,1.32,92.8,184.43
+MT,Mato Grosso,Central-West,886,152191.62,1.15,93.95,171.77
+MA,Maranhão,Northeast,717,117009.38,0.88,94.84,163.19
+MS,Mato Grosso do Sul,Central-West,701,115429.97,0.87,95.71,164.66
+PB,Paraíba,Northeast,517,112586.82,0.85,96.56,217.77
+PI,Piauí,Northeast,476,84721.0,0.64,97.2,177.99
+RN,Rio Grande do Norte,Northeast,474,82105.66,0.62,97.82,173.22
+AL,Alagoas,Northeast,397,78855.72,0.6,98.42,198.63
+SE,Sergipe,Northeast,335,56574.19,0.43,98.85,168.88
+TO,Tocantins,North,274,48402.51,0.37,99.21,176.65
+RO,Rondônia,North,243,45682.76,0.35,99.56,187.99
+AM,Amazonas,North,145,22155.84,0.17,99.72,152.8
+AC,Acre,North,80,15930.97,0.12,99.85,199.14
+AP,Amapá,North,67,13374.81,0.1,99.95,199.62
+RR,Roraima,North,41,7057.47,0.05,100.0,172.13

@@ -1,0 +1,8 @@
+﻿weekday_number,weekday_name,calendar_days,delivered_orders,average_orders_per_day,order_share_percent
+1,Monday,87,15660,180.0,16.3
+2,Tuesday,87,15449,177.6,16.1
+3,Wednesday,87,15041,172.9,15.6
+4,Thursday,87,14281,164.1,14.8
+5,Friday,87,13646,156.9,14.2
+6,Saturday,86,10519,122.3,10.9
+7,Sunday,87,11615,133.5,12.1

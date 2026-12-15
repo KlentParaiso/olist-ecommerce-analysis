@@ -1,0 +1,58 @@
+table dim_customer
+	lineageTag: 4722fa11-7ab1-4962-b0c4-5df9c65a2ec6
+
+	column customer_unique_id
+		dataType: string
+		isHidden
+		lineageTag: 1eecf2af-9286-4c9f-b5b2-35966d906754
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column delivered_orders
+		dataType: int64
+		lineageTag: da5d95cc-ad74-415f-8b77-a22185118ed0
+		summarizeBy: none
+		sourceColumn: delivered_orders
+
+	column is_repeat_customer
+		dataType: int64
+		lineageTag: a6522b70-b23f-4ae5-8cc8-41aee7ebda42
+		summarizeBy: none
+		sourceColumn: is_repeat_customer
+
+	column is_repeat_on_different_days
+		dataType: int64
+		lineageTag: c67ea0ac-f12d-4c4c-8146-2e99cda24988
+		summarizeBy: none
+		sourceColumn: is_repeat_on_different_days
+
+	column recency_days
+		dataType: int64
+		lineageTag: 9638dbef-901a-45b1-ad3d-552a3f32c0bc
+		summarizeBy: none
+		sourceColumn: recency_days
+
+	column rfm_segment
+		dataType: string
+		lineageTag: 83545c0a-1384-4b79-8066-2cdd04ee8b5c
+		summarizeBy: none
+		sourceColumn: rfm_segment
+		sortByColumn: rfm_segment_sort
+
+	column rfm_segment_sort
+		dataType: int64
+		isHidden
+		lineageTag: 22167de6-c418-40a4-90a6-4ee43fa00f50
+		summarizeBy: none
+		sourceColumn: rfm_segment_sort
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\dim_customer.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers,{{"customer_unique_id", type text}, {"delivered_orders", Int64.Type}, {"is_repeat_customer", Int64.Type}, {"is_repeat_on_different_days", Int64.Type}, {"recency_days", Int64.Type}, {"rfm_segment", type text}, {"rfm_segment_sort", Int64.Type}}, "en-US")
+				in
+				    Typed
+

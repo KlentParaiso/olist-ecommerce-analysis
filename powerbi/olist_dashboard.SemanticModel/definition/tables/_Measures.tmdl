@@ -1,0 +1,318 @@
+table _Measures
+	lineageTag: 4d132c4e-d9f8-42a9-92dc-601c1e228d44
+
+	/// Product prices of delivered orders, without freight.
+	measure 'Total Sales' = CALCULATE ( SUM ( fact_order_items[price] ), fact_order_items[is_delivered] = 1 )
+		formatString: "R$"#,##0
+		displayFolder: 1 Sales
+		lineageTag: 9d067809-c168-4976-9834-1d2a3be7229e
+
+	/// Delivered orders. An order with three items counts once.
+	measure 'Total Orders' =
+			CALCULATE (
+			    DISTINCTCOUNT ( fact_order_items[order_id] ),
+			    fact_order_items[is_delivered] = 1
+			)
+		formatString: #,##0
+		displayFolder: 1 Sales
+		lineageTag: 30a78e31-ecc0-464b-bc11-f55272f02af2
+
+	/// People with at least one delivered order.
+	measure 'Unique Customers' =
+			CALCULATE (
+			    DISTINCTCOUNT ( fact_order_items[customer_unique_id] ),
+			    fact_order_items[is_delivered] = 1
+			)
+		formatString: #,##0
+		displayFolder: 1 Sales
+		lineageTag: 6e5e4a05-ad5d-4678-8b84-d5e1b45a6bd2
+
+	measure 'Average Order Value' = DIVIDE ( [Total Sales], [Total Orders] )
+		formatString: "R$"#,##0.00
+		displayFolder: 1 Sales
+		lineageTag: eba98b16-8c31-4e9c-a9ab-0083ac0f1624
+
+	/// February to July 2018 against February to July 2017. These are the only months that are complete in both years. It ignores the Year slicer.
+	measure 'Sales Growth Feb-Jul' =
+			VAR Sales2018 =
+			    CALCULATE (
+			        [Total Sales],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[year] = 2018,
+			        dim_date[month_number] >= 2,
+			        dim_date[month_number] <= 7
+			    )
+			VAR Sales2017 =
+			    CALCULATE (
+			        [Total Sales],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[year] = 2017,
+			        dim_date[month_number] >= 2,
+			        dim_date[month_number] <= 7
+			    )
+			RETURN
+			    DIVIDE ( Sales2018 - Sales2017, Sales2017 )
+		formatString: +0.0%;-0.0%
+		displayFolder: 1 Sales
+		lineageTag: 63d62cd4-0ebb-4fec-9fdb-22973ed64f59
+
+	/// Part of sales from one region. It respects the Region and State slicers.
+	measure 'Region Share of Sales' = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALLSELECTED ( dim_location ) ) )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: 5d475fa2-c26f-4420-bd14-7d3632808686
+
+	/// Part of sales from one category, out of all categories.
+	measure 'Category Share of Sales' = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( dim_product ) ) )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: cd6e37c9-56da-4222-b58b-f09ee1b663cb
+
+	/// Customers with two or more delivered orders.
+	measure 'Repeat Customers' = CALCULATE ( [Unique Customers], KEEPFILTERS ( dim_customer[is_repeat_customer] = 1 ) )
+		formatString: #,##0
+		displayFolder: 2 Customers
+		lineageTag: 9244b723-57a0-4425-9c7a-2b2e7708c949
+
+	measure 'Repeat Customer Rate' = DIVIDE ( [Repeat Customers], [Unique Customers] )
+		formatString: 0.0%
+		displayFolder: 2 Customers
+		lineageTag: 883fc47a-adc6-4684-bed8-8b6e6053a280
+
+	/// Stricter rule: the orders must be on different days.
+	measure 'Repeat Rate Different Days' =
+			DIVIDE (
+			    CALCULATE (
+			        [Unique Customers],
+			        KEEPFILTERS ( dim_customer[is_repeat_on_different_days] = 1 )
+			    ),
+			    [Unique Customers]
+			)
+		formatString: 0.0%
+		displayFolder: 2 Customers
+		lineageTag: 5c7ba3bd-6951-40fe-8083-6c32255b9d23
+
+	measure 'Segment Share of Customers' =
+			DIVIDE (
+			    [Unique Customers],
+			    CALCULATE ( [Unique Customers], REMOVEFILTERS ( dim_customer ) )
+			)
+		formatString: 0.0%
+		displayFolder: 2 Customers
+		lineageTag: 1cf85a6a-1a2a-4bae-a768-12058f041597
+
+	measure 'Segment Share of Sales' = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( dim_customer ) ) )
+		formatString: 0.0%
+		displayFolder: 2 Customers
+		lineageTag: cdc12fc9-2ca4-4c3c-9e3d-ef6890da82d4
+
+	/// Delivered orders that have a review.
+	measure 'Reviewed Orders' =
+			CALCULATE (
+			    COUNT ( fact_orders[review_score] ),
+			    fact_orders[is_delivered] = 1,
+			    TREATAS ( VALUES ( fact_order_items[order_id] ), fact_orders[order_id] )
+			)
+		formatString: #,##0
+		displayFolder: 3 Satisfaction
+		lineageTag: ae341240-38f3-404a-917f-57945800c2b0
+
+	measure 'Average Review Score' =
+			CALCULATE (
+			    AVERAGE ( fact_orders[review_score] ),
+			    fact_orders[is_delivered] = 1,
+			    TREATAS ( VALUES ( fact_order_items[order_id] ), fact_orders[order_id] )
+			)
+		formatString: 0.00
+		displayFolder: 3 Satisfaction
+		lineageTag: 012a32dc-a870-4c42-bd5e-e36149fc9ff5
+
+	/// A low score is 1 or 2 stars.
+	measure 'Low Score Share' =
+			DIVIDE (
+			    CALCULATE ( [Reviewed Orders], KEEPFILTERS ( fact_orders[review_score] <= 2 ) ),
+			    [Reviewed Orders]
+			)
+		formatString: 0.0%
+		displayFolder: 3 Satisfaction
+		lineageTag: 5b549024-7c4b-4848-920b-44779af0559a
+
+	/// Share of each star rating, for the score chart.
+	measure 'Score Share of Reviews' =
+			DIVIDE (
+			    [Reviewed Orders],
+			    CALCULATE ( [Reviewed Orders], REMOVEFILTERS ( fact_orders[review_score] ) )
+			)
+		formatString: 0.0%
+		displayFolder: 3 Satisfaction
+		lineageTag: 97a03fbc-005b-464e-8535-0c334818c9aa
+
+	/// Blank when a category has fewer than 100 reviewed orders.
+	measure 'Category Review Score' = IF ( [Reviewed Orders] >= 100, [Average Review Score] )
+		formatString: 0.00
+		displayFolder: 3 Satisfaction
+		lineageTag: 9c9075f1-84df-43ed-86bd-a2e5ba5012f6
+
+	/// Sellers with at least one delivered order.
+	measure 'Active Sellers' =
+			CALCULATE (
+			    DISTINCTCOUNT ( fact_order_items[seller_id] ),
+			    fact_order_items[is_delivered] = 1
+			)
+		formatString: #,##0
+		displayFolder: 4 Seller concentration
+		lineageTag: 1c5f0939-d48e-4bee-b164-6c43cb52bb9f
+
+	measure 'Seller Group Share of Sales' = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( dim_seller ) ) )
+		formatString: 0.0%
+		displayFolder: 4 Seller concentration
+		lineageTag: 5d81911c-21d3-4d26-99b2-2dfbcbb6bb63
+
+	measure 'Top 10% Seller Share' =
+			DIVIDE (
+			    CALCULATE ( [Total Sales], KEEPFILTERS ( dim_seller[is_top_10_percent] = 1 ) ),
+			    [Total Sales]
+			)
+		formatString: 0.0%
+		displayFolder: 4 Seller concentration
+		lineageTag: 4f7b2e2a-3f5d-4baf-8d8d-1336ed006459
+
+	/// Delivered orders with both a delivery date and a promised date.
+	measure 'Measured Deliveries' = CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_delivery_measurable] = 1 )
+		formatString: #,##0
+		displayFolder: 5 Delivery
+		lineageTag: caaed69b-f7aa-42ed-8bea-4f60a46d8e06
+
+	measure 'Late Orders' = CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_late] = 1 )
+		formatString: #,##0
+		displayFolder: 5 Delivery
+		lineageTag: eecd32d2-3340-424c-8029-cd341eadd00f
+
+	/// "+ 0" shows 0% instead of a blank when no order was late.
+	measure 'Late Delivery Rate' = DIVIDE ( [Late Orders] + 0, [Measured Deliveries] )
+		formatString: 0.0%
+		displayFolder: 5 Delivery
+		lineageTag: 52845898-5557-4625-b29c-a6a4e0f2706a
+
+	measure 'On-Time Delivery Rate' = DIVIDE ( [Measured Deliveries] - [Late Orders], [Measured Deliveries] )
+		formatString: 0.0%
+		displayFolder: 5 Delivery
+		lineageTag: e7258c60-a392-4340-bf2b-dbb9625b26ef
+
+	/// Days from purchase to delivery.
+	measure 'Average Delivery Days' =
+			CALCULATE (
+			    AVERAGE ( fact_orders[delivery_days] ),
+			    fact_orders[is_delivery_measurable] = 1
+			)
+		formatString: 0.0
+		displayFolder: 5 Delivery
+		lineageTag: 4e8c12ef-99e0-4e32-a3ba-d84c10aec825
+
+	measure 'Median Delivery Days' =
+			CALCULATE (
+			    MEDIAN ( fact_orders[delivery_days] ),
+			    fact_orders[is_delivery_measurable] = 1
+			)
+		formatString: 0.0
+		displayFolder: 5 Delivery
+		lineageTag: ae935230-a8fb-4f64-8c22-b75ba7cd16e8
+
+	/// How many days before the promised date orders arrive, on average.
+	measure 'Average Days Early' =
+			- CALCULATE (
+			    AVERAGE ( fact_orders[days_after_promise] ),
+			    fact_orders[is_delivery_measurable] = 1
+			)
+		formatString: 0.0
+		displayFolder: 5 Delivery
+		lineageTag: 5ada1fbe-dc8a-4416-88db-3e7c8a1f488d
+
+	/// Same value in every month. It is the dashed line in the trend chart.
+	measure 'Late Rate, All Months Shown' = CALCULATE ( [Late Delivery Rate], ALLSELECTED ( dim_date ) )
+		formatString: 0.0%
+		displayFolder: 5 Delivery
+		lineageTag: 6ae61222-fca3-4ee0-8648-9f0fa88be1e6
+
+	measure 'Seller Measured Orders' =
+			CALCULATE (
+			    COUNTROWS ( fact_seller_orders ),
+			    fact_seller_orders[is_delivery_measurable] = 1
+			)
+		formatString: #,##0
+		displayFolder: 6 Seller shipping
+		lineageTag: 4ecbb8ad-4e47-4efd-bb14-a0c647d557a2
+
+	measure 'Seller Late Rate' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_seller_orders ), fact_seller_orders[is_late] = 1 ) + 0,
+			    [Seller Measured Orders]
+			)
+		formatString: 0.0%
+		displayFolder: 6 Seller shipping
+		lineageTag: 915ff96a-a435-41ca-9b1f-af978c214a1d
+
+	/// Orders given to the carrier after the seller's shipping limit.
+	measure 'Missed Shipping Limit Rate' = AVERAGE ( fact_seller_orders[missed_shipping_limit] )
+		formatString: 0.0%
+		displayFolder: 6 Seller shipping
+		lineageTag: aa8dcaac-4a2f-4399-877a-f70b353fa055
+
+	measure 'Seller Review Score' =
+			CALCULATE (
+			    AVERAGE ( fact_seller_orders[review_score] ),
+			    fact_seller_orders[is_delivered] = 1
+			)
+		formatString: 0.00
+		displayFolder: 6 Seller shipping
+		lineageTag: c6415367-477e-46c7-96e5-7d40336c50eb
+
+	measure 'Late Rate, Limit Missed' = CALCULATE ( [Seller Late Rate], fact_seller_orders[missed_shipping_limit] = 1 )
+		formatString: 0.0%
+		displayFolder: 6 Seller shipping
+		lineageTag: 6260e6fa-5b9e-43f4-a1ac-9a29b9756ee4
+
+	/// "==" is needed here. A single "=" also counts blank values as 0, and blank means that the shipping limit could not be checked.
+	measure 'Late Rate, Limit Met' = CALCULATE ( [Seller Late Rate], fact_seller_orders[missed_shipping_limit] == 0 )
+		formatString: 0.0%
+		displayFolder: 6 Seller shipping
+		lineageTag: 35db15c7-d48b-427f-b5e9-f63e3860cfad
+
+	/// First and last purchase date of the delivered orders shown.
+	measure 'Data Period' =
+			VAR FirstDay =
+			    CALCULATE (
+			        MIN ( fact_order_items[purchase_date] ),
+			        fact_order_items[is_delivered] = 1
+			    )
+			VAR LastDay =
+			    CALCULATE (
+			        MAX ( fact_order_items[purchase_date] ),
+			        fact_order_items[is_delivered] = 1
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( FirstDay ),
+			        "No delivered orders for these filters",
+			        "Delivered orders bought from " & FORMAT ( FirstDay, "d mmm yyyy", "en-US" )
+			            & " to " & FORMAT ( LastDay, "d mmm yyyy", "en-US" )
+			    )
+		displayFolder: 7 Labels and colours
+		lineageTag: 7ab115a5-5c59-4a2e-aaba-04b3e6c9bb46
+
+	/// Light blue for incomplete months, dark blue for complete months.
+	measure 'Month Colour' = IF ( MAX ( dim_date[is_complete_month] ) = 1, "#1757AC", "#9DC8F7" )
+		displayFolder: 7 Labels and colours
+		lineageTag: c9898791-4b6f-47f9-9710-49ba5b9ab76a
+
+	column x
+		dataType: string
+		isHidden
+		lineageTag: 087a288b-9934-4152-9986-55a131ba3f96
+		summarizeBy: none
+		sourceColumn: x
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [x = text], {{""}})
+

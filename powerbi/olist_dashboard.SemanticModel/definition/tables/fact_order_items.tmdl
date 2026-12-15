@@ -1,0 +1,86 @@
+table fact_order_items
+	lineageTag: 9419a438-ddbd-4919-80a9-f97f4bd3c1c4
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: a3455d15-35a3-483e-9334-36db268af5e9
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_item_id
+		dataType: int64
+		isHidden
+		lineageTag: 036005fb-f9f5-4ea0-9c93-1094e45824db
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column purchase_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 82467659-370d-4835-b727-32bda551d223
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_unique_id
+		dataType: string
+		isHidden
+		lineageTag: 157f5dc0-324a-4dd5-aa6b-be02d35f473c
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column location_key
+		dataType: string
+		isHidden
+		lineageTag: 880f2d1a-182a-4913-aa6d-40da13a9a8f3
+		summarizeBy: none
+		sourceColumn: location_key
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: 6adb211c-d77d-4538-8f6b-91f4488ef0bd
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column seller_id
+		dataType: string
+		isHidden
+		lineageTag: 91bf15e4-642c-4f6c-91b6-0da7ec2372de
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column is_delivered
+		dataType: int64
+		isHidden
+		lineageTag: 2ed7212a-9a67-4c35-86cb-b34dcccba107
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+	column price
+		dataType: double
+		isHidden
+		lineageTag: 60c83436-7c91-4746-b932-9382b8b51569
+		summarizeBy: none
+		sourceColumn: price
+
+	column freight_value
+		dataType: double
+		isHidden
+		lineageTag: 2ee8defa-8a67-4960-ba36-2d53de6256d5
+		summarizeBy: none
+		sourceColumn: freight_value
+
+	partition fact_order_items = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\fact_order_items.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers,{{"order_id", type text}, {"order_item_id", Int64.Type}, {"purchase_date", type date}, {"customer_unique_id", type text}, {"location_key", type text}, {"product_id", type text}, {"seller_id", type text}, {"is_delivered", Int64.Type}, {"price", type number}, {"freight_value", type number}}, "en-US")
+				in
+				    Typed
+

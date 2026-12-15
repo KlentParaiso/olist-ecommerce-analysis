@@ -1,0 +1,119 @@
+table fact_orders
+	lineageTag: 1d97e41a-81b0-403e-8b50-a6f9770a1af9
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: efae4c40-9294-4bbc-831b-da7fe66573c8
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column purchase_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: a7c3f29a-7e12-4296-806c-37742475168a
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_unique_id
+		dataType: string
+		isHidden
+		lineageTag: aa56ab96-d315-458e-bb10-482916fb2861
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column location_key
+		dataType: string
+		isHidden
+		lineageTag: 92bf8c3c-c3af-4917-ad4a-af91e832061a
+		summarizeBy: none
+		sourceColumn: location_key
+
+	column order_status
+		dataType: string
+		lineageTag: 2c3fce81-8310-42b2-9a39-0343dde48eab
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column is_delivered
+		dataType: int64
+		isHidden
+		lineageTag: d7b63306-1592-4c6e-8110-f7bb0de13403
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+	column is_delivery_measurable
+		dataType: int64
+		isHidden
+		lineageTag: d8c2c866-d8c0-471a-93c4-a78d940f7fbe
+		summarizeBy: none
+		sourceColumn: is_delivery_measurable
+
+	column is_late
+		dataType: int64
+		isHidden
+		lineageTag: 3246b59d-84e6-49cc-9284-184d712c8077
+		summarizeBy: none
+		sourceColumn: is_late
+
+	column delivery_days
+		dataType: double
+		isHidden
+		lineageTag: 1286257a-78f0-49c2-a3b1-d644c57f84ba
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+	column days_after_promise
+		dataType: int64
+		isHidden
+		lineageTag: f8de2861-2e0b-43dc-a9e9-803337dd1704
+		summarizeBy: none
+		sourceColumn: days_after_promise
+
+	column delivery_timing
+		dataType: string
+		lineageTag: 90a7c745-a897-4a7e-9b15-baceafdb6a23
+		summarizeBy: none
+		sourceColumn: delivery_timing
+		sortByColumn: delivery_timing_sort
+
+	column delivery_timing_sort
+		dataType: int64
+		isHidden
+		lineageTag: 2312b536-574b-422c-a17f-3d9d05383311
+		summarizeBy: none
+		sourceColumn: delivery_timing_sort
+
+	column merchandise_value
+		dataType: double
+		isHidden
+		lineageTag: e5d9c855-084e-4203-aad4-69def6e4fab8
+		summarizeBy: none
+		sourceColumn: merchandise_value
+
+	column freight_value
+		dataType: double
+		isHidden
+		lineageTag: 9e38cd32-0ab5-426e-8e9f-49bed93ff5a8
+		summarizeBy: none
+		sourceColumn: freight_value
+
+	column review_score
+		dataType: int64
+		lineageTag: 494d8595-8224-46c9-9f2b-8d5e9f309169
+		summarizeBy: none
+		sourceColumn: review_score
+
+	partition fact_orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\fact_orders.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers,{{"order_id", type text}, {"purchase_date", type date}, {"customer_unique_id", type text}, {"location_key", type text}, {"order_status", type text}, {"is_delivered", Int64.Type}, {"is_delivery_measurable", Int64.Type}, {"is_late", Int64.Type}, {"delivery_days", type number}, {"days_after_promise", Int64.Type}, {"delivery_timing", type text}, {"delivery_timing_sort", Int64.Type}, {"merchandise_value", type number}, {"freight_value", type number}, {"review_score", Int64.Type}}, "en-US")
+				in
+				    Typed
+

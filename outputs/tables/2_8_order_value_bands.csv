@@ -1,0 +1,6 @@
+﻿order_value,delivered_orders,order_share_percent,merchandise_sales,sales_share_percent
+1: under R$50,28791,29.84,916591.71,6.93
+2: R$50 to under R$100,27726,28.74,2091912.98,15.82
+3: R$100 to under R$200,25313,26.24,3636981.35,27.51
+4: R$200 to under R$500,11148,11.55,3321287.87,25.12
+5: R$500 or more,3500,3.63,3254724.2,24.62

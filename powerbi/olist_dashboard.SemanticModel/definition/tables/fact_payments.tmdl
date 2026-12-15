@@ -1,0 +1,76 @@
+table fact_payments
+	lineageTag: 34d2f1f0-4b3c-4555-9c4f-415f4862a030
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: f50fe8f7-c8fd-446c-9064-a3cfb4230503
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column payment_sequential
+		dataType: int64
+		isHidden
+		lineageTag: 6a055d3d-38d7-488a-87e9-f2a24fd7b31e
+		summarizeBy: none
+		sourceColumn: payment_sequential
+
+	column purchase_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: c750d2ac-19c6-4ec2-9c17-f16c89805da9
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_unique_id
+		dataType: string
+		isHidden
+		lineageTag: 3693040d-bf2c-4ae4-abd1-152433d2bd6c
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column location_key
+		dataType: string
+		isHidden
+		lineageTag: 4db54d08-67b2-4f4a-81c2-c9960f63529a
+		summarizeBy: none
+		sourceColumn: location_key
+
+	column is_delivered
+		dataType: int64
+		isHidden
+		lineageTag: 0e159741-0bbf-4085-b342-23c5cec3a7a9
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+	column payment_type
+		dataType: string
+		lineageTag: 00f7c771-d397-46ab-96f3-4f66c1791921
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column payment_installments
+		dataType: int64
+		lineageTag: dcb582cc-82fc-4bf3-9dd5-4a8a7b23983f
+		summarizeBy: none
+		sourceColumn: payment_installments
+
+	column payment_value
+		dataType: double
+		lineageTag: ef22f8e6-1ba8-4567-aa03-2738af6a28e0
+		summarizeBy: none
+		sourceColumn: payment_value
+
+	partition fact_payments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\fact_payments.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers,{{"order_id", type text}, {"payment_sequential", Int64.Type}, {"purchase_date", type date}, {"customer_unique_id", type text}, {"location_key", type text}, {"is_delivered", Int64.Type}, {"payment_type", type text}, {"payment_installments", Int64.Type}, {"payment_value", type number}}, "en-US")
+				in
+				    Typed
+

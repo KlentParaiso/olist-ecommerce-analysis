@@ -1,0 +1,59 @@
+table dim_seller
+	lineageTag: c6e523ef-ec20-4e4c-a4c0-93704431c88b
+
+	column seller_id
+		dataType: string
+		isHidden
+		lineageTag: 97bc334f-dfc3-446e-9a2d-32ce4ff05094
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_label
+		dataType: string
+		lineageTag: 27f56b92-fde9-4dea-97f0-30730ca6e85b
+		summarizeBy: none
+		sourceColumn: seller_label
+
+	column seller_city
+		dataType: string
+		lineageTag: 58421d3d-e5e9-40e0-b678-3d9d54dd17d6
+		summarizeBy: none
+		sourceColumn: seller_city
+
+	column seller_state_code
+		dataType: string
+		lineageTag: 2cc453eb-a88c-4bc3-b99d-34e5bafae8af
+		summarizeBy: none
+		sourceColumn: seller_state_code
+
+	column seller_group
+		dataType: string
+		lineageTag: 99615201-e590-4f2e-b15d-faf177fd003d
+		summarizeBy: none
+		sourceColumn: seller_group
+		sortByColumn: seller_group_sort
+
+	column seller_group_sort
+		dataType: int64
+		isHidden
+		lineageTag: 63ae1867-6611-471f-aec9-27653c35d57a
+		summarizeBy: none
+		sourceColumn: seller_group_sort
+
+	column is_top_10_percent
+		dataType: int64
+		isHidden
+		lineageTag: e74bf5a1-d050-4ab1-9688-ecbb88b38cdf
+		summarizeBy: none
+		sourceColumn: is_top_10_percent
+
+	partition dim_seller = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\dim_seller.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers,{{"seller_id", type text}, {"seller_label", type text}, {"seller_city", type text}, {"seller_state_code", type text}, {"seller_group", type text}, {"seller_group_sort", Int64.Type}, {"is_top_10_percent", Int64.Type}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,100 @@
+table fact_seller_orders
+	lineageTag: 8710f6ef-0880-49e0-bd43-749ff33f984a
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: 2c8f296f-259a-4f37-a80e-0e972317bfff
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column seller_id
+		dataType: string
+		isHidden
+		lineageTag: 7068b745-fb21-40a8-a0ff-9ac54bc7076e
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column purchase_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: fe519c67-765e-4753-8ede-103dbe17949b
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_unique_id
+		dataType: string
+		isHidden
+		lineageTag: 88096f01-fe40-4565-863b-68e517ef90e5
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column location_key
+		dataType: string
+		isHidden
+		lineageTag: b6efeab7-19a7-49ec-af5d-7da84ccae5a5
+		summarizeBy: none
+		sourceColumn: location_key
+
+	column is_delivered
+		dataType: int64
+		isHidden
+		lineageTag: 9c3ac5aa-8d52-4ae3-80f0-ee405ea4d95f
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+	column is_delivery_measurable
+		dataType: int64
+		isHidden
+		lineageTag: c51019cb-37c7-4a5b-91f2-58a91f9e1938
+		summarizeBy: none
+		sourceColumn: is_delivery_measurable
+
+	column is_late
+		dataType: int64
+		isHidden
+		lineageTag: acdac1b0-be39-48d5-9900-09113981bb3d
+		summarizeBy: none
+		sourceColumn: is_late
+
+	column delivery_days
+		dataType: double
+		isHidden
+		lineageTag: cabe38fd-3890-4133-a06d-9c04e463e3db
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+	column review_score
+		dataType: int64
+		isHidden
+		lineageTag: ac8d9542-77bd-43c0-a445-7d7ec63666cf
+		summarizeBy: none
+		sourceColumn: review_score
+
+	column missed_shipping_limit
+		dataType: int64
+		isHidden
+		lineageTag: fe9c596e-ab45-4690-9492-c85ce55778e9
+		summarizeBy: none
+		sourceColumn: missed_shipping_limit
+
+	column merchandise_value
+		dataType: double
+		isHidden
+		lineageTag: b8b981e4-77f0-42b1-b9bf-2fe8f8249990
+		summarizeBy: none
+		sourceColumn: merchandise_value
+
+	partition fact_seller_orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\fact_seller_orders.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers,{{"order_id", type text}, {"seller_id", type text}, {"purchase_date", type date}, {"customer_unique_id", type text}, {"location_key", type text}, {"is_delivered", Int64.Type}, {"is_delivery_measurable", Int64.Type}, {"is_late", Int64.Type}, {"delivery_days", type number}, {"review_score", Int64.Type}, {"missed_shipping_limit", Int64.Type}, {"merchandise_value", type number}}, "en-US")
+				in
+				    Typed
+

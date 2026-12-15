@@ -1,0 +1,26 @@
+table dim_product
+	lineageTag: 17236732-0a06-4764-8d4b-98adc0f1e3e9
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: ebcfba3a-3aca-4016-bb22-9e775554836b
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column category
+		dataType: string
+		lineageTag: 64d38ea6-7273-4a31-bcee-750b87f8a1e2
+		summarizeBy: none
+		sourceColumn: category
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\dim_product.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers,{{"product_id", type text}, {"category", type text}}, "en-US")
+				in
+				    Typed
+

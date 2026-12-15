@@ -1,0 +1,11 @@
+﻿measure,score,customers,lowest,highest
+R (days since last order),1,18689,383.0,714.0
+R (days since last order),2,18700,269.0,382.0
+R (days since last order),3,18650,178.0,268.0
+R (days since last order),4,18664,93.0,177.0
+R (days since last order),5,18655,1.0,92.0
+"M (merchandise sales, BRL)",1,19337,0.85,39.9
+"M (merchandise sales, BRL)",2,19436,39.91,69.9
+"M (merchandise sales, BRL)",3,17451,69.94,109.9
+"M (merchandise sales, BRL)",4,18632,109.95,179.9
+"M (merchandise sales, BRL)",5,18502,179.91,13440.0

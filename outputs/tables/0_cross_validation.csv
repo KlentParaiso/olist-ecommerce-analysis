@@ -1,0 +1,29 @@
+check,sql,python,result
+Monthly orders,20 values,20 values,PASS
+Monthly sales,20 values,20 values,PASS
+Monthly sales growth,20 values,20 values,PASS
+January-August sales by year,2 values,2 values,PASS
+January-August AOV by year,2 values,2 values,PASS
+Sales by state,27 values,27 values,PASS
+Repeat rates A and B,2 values,2 values,PASS
+Customers who came back within 180 days,1107.0,1107.0,PASS
+RFM customers per segment,6 values,6 values,PASS
+RFM sales per segment,6 values,6 values,PASS
+Sales by category,74 values,74 values,PASS
+Categories needed for 80% of sales,18.0,18.0,PASS
+Category review scores,52 values,52 values,PASS
+Late rate,6.77,6.77,PASS
+Average delivery days,12.56,12.56,PASS
+Median delivery days,10.22,10.22,PASS
+Review score by delivery timing,8 values,8 values,PASS
+Review score on time and late,2 values,2 values,PASS
+Late orders surveyed before delivery (%),74.5,74.46,PASS
+Late rate by state,27 values,27 values,PASS
+Top 20 sellers by sales,20 values,20 values,PASS
+Top 10% of sellers: sales share,67.1,67.11,PASS
+Seller late rates (50+ orders),425 values,425 values,PASS
+February-July order and sales growth,2 values,2 values,PASS
+Late orders in peak months and other months,2 values,2 values,PASS
+Late rate: seller met and missed the shipping limit,2 values,2 values,PASS
+Repeat customers by first delivery result,2 values,2 values,PASS
+Late seller orders of the top 10% of sellers,4085.0,4085.0,PASS

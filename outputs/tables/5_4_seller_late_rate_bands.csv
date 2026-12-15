@@ -1,0 +1,5 @@
+﻿seller_late_rate,sellers,seller_orders,merchandise_sales,average_review_score,average_score_on_time_orders
+1: under 5%,180,24562,2855031.54,4.24,4.3
+2: 5% to under 10%,163,38562,4695906.1,4.1,4.24
+3: 10% to under 15%,62,8741,1199363.85,3.98,4.21
+4: 15% or more,20,2114,246952.59,3.69,4.05

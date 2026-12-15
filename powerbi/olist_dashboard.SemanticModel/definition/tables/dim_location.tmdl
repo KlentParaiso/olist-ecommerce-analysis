@@ -1,0 +1,44 @@
+table dim_location
+	lineageTag: b11333f0-2767-4571-956f-6ad18253fa3e
+
+	column location_key
+		dataType: string
+		isHidden
+		lineageTag: 89074a24-91bf-4514-a56f-4338ae211472
+		summarizeBy: none
+		sourceColumn: location_key
+
+	column region
+		dataType: string
+		lineageTag: f8edd173-dfad-47d7-a77f-cd037b2a0185
+		summarizeBy: none
+		sourceColumn: region
+
+	column state_code
+		dataType: string
+		lineageTag: f60ddfee-d102-4473-bfea-a0dc20628e55
+		summarizeBy: none
+		sourceColumn: state_code
+
+	column state_name
+		dataType: string
+		lineageTag: 6947b6bd-abcf-436f-8248-1b307f6ae59c
+		summarizeBy: none
+		sourceColumn: state_name
+
+	column city
+		dataType: string
+		lineageTag: f7ab6ee1-950e-4f66-91a7-95cca0b227f3
+		summarizeBy: none
+		sourceColumn: city
+
+	partition dim_location = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\dim_location.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers,{{"location_key", type text}, {"region", type text}, {"state_code", type text}, {"state_name", type text}, {"city", type text}}, "en-US")
+				in
+				    Typed
+

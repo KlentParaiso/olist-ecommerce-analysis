@@ -1,0 +1,5 @@
+﻿delivery_result,survey_created,reviewed_orders,share_percent,average_review_score,average_days_after_promise
+On time,Before delivery,225,0.3,3.94,-12.8
+On time,On or after delivery day,89218,99.7,4.29,-13.5
+Late,Before delivery,4751,74.5,1.84,13.5
+Late,On or after delivery day,1630,25.5,3.53,1.9

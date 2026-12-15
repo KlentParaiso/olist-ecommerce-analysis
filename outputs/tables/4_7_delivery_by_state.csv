@@ -1,0 +1,28 @@
+﻿state_code,state_name,region,measurable_orders,late_orders,late_rate_percent,order_share_percent,late_order_share_percent,average_delivery_days,average_promised_days,average_review_score,small_sample
+AL,Alagoas,Northeast,397,85,21.41,0.4,1.3,24.54,33.21,3.85,0
+MA,Maranhão,Northeast,717,125,17.43,0.7,1.9,21.57,31.08,3.83,0
+SE,Sergipe,Northeast,335,51,15.22,0.3,0.8,21.52,31.48,3.91,0
+PI,Piauí,Northeast,476,66,13.87,0.5,1.0,19.46,30.7,3.99,0
+CE,Ceará,Northeast,1279,176,13.76,1.3,2.7,21.27,32.0,3.94,0
+RR,Roraima,North,41,5,12.2,0.0,0.1,29.39,46.63,3.9,1
+BA,Bahia,Northeast,3256,396,12.16,3.4,6.1,19.34,30.07,3.93,0
+RJ,Rio de Janeiro,Southeast,12350,1495,12.11,12.8,22.9,15.31,27.0,3.97,0
+PA,Pará,North,946,106,11.21,1.0,1.6,23.77,37.79,3.91,0
+ES,Espírito Santo,Southeast,1995,214,10.73,2.1,3.3,15.79,26.22,4.08,0
+PB,Paraíba,Northeast,517,54,10.44,0.5,0.8,20.43,33.65,4.08,0
+TO,Tocantins,North,274,27,9.85,0.3,0.4,17.66,29.73,4.15,0
+MS,Mato Grosso do Sul,Central-West,701,68,9.7,0.7,1.0,15.62,26.6,4.16,0
+PE,Pernambuco,Northeast,1593,153,9.6,1.7,2.3,18.45,31.69,4.08,0
+RN,Rio Grande do Norte,Northeast,474,44,9.28,0.5,0.7,19.28,32.87,4.15,0
+SC,Santa Catarina,South,3546,291,8.21,3.7,4.5,14.95,26.41,4.13,0
+GO,Goiás,Central-West,1957,128,6.54,2.0,2.0,15.61,27.72,4.11,0
+RS,Rio Grande do Sul,South,5344,325,6.08,5.5,5.0,15.3,29.16,4.18,0
+MT,Mato Grosso,Central-West,886,53,5.98,0.9,0.8,18.06,32.37,4.15,0
+DF,Distrito Federal,Central-West,2080,118,5.67,2.2,1.8,12.97,24.95,4.13,0
+MG,Minas Gerais,Southeast,11354,519,4.57,11.8,7.9,12.01,25.19,4.19,0
+SP,São Paulo,Southeast,40494,1820,4.49,42.0,27.9,8.76,19.78,4.25,0
+PR,Paraná,South,4923,199,4.04,5.1,3.0,11.99,25.25,4.24,0
+AC,Acre,North,80,3,3.75,0.1,0.0,21.04,41.73,4.09,1
+AP,Amapá,North,67,2,2.99,0.1,0.0,27.19,46.87,4.24,1
+RO,Rondônia,North,243,7,2.88,0.3,0.1,19.37,39.39,4.17,0
+AM,Amazonas,North,145,4,2.76,0.2,0.1,26.43,45.92,4.24,1

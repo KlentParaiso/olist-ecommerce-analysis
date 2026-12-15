@@ -1,0 +1,7 @@
+﻿segment,customers,customer_share_percent,merchandise_sales,sales_share_percent,sales_per_customer,average_order_value,average_recency_days
+"1 Repeat, recent",1201,1.29,325157.75,2.46,270.74,125.74,89.0
+"2 Repeat, not recent",1600,1.71,403251.0,3.05,252.03,120.91,320.0
+"3 One order, recent, high value",14403,15.43,3857685.62,29.18,267.84,267.84,92.0
+"4 One order, recent, lower value",21715,23.26,1209300.46,9.15,55.69,55.69,90.0
+"5 One order, not recent, high value",20595,22.06,5534936.23,41.86,268.75,268.75,336.0
+"6 One order, not recent, lower value",33844,36.25,1891167.05,14.3,55.88,55.88,338.0

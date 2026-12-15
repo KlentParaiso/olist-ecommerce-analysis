@@ -1,0 +1,6 @@
+/// Folder that holds the CSV files. Change it if the project moves: Home > Transform data > Edit parameters.
+expression DataFolder = "C:\Brazilian E-Commerce Public Dataset by Olist\data\powerbi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bd74c46a-8f8d-49ba-a426-4e6fdf9535c4
+
+	annotation PBI_ResultType = Text
+

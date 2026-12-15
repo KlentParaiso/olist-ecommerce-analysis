@@ -1,0 +1,83 @@
+table dim_date
+	lineageTag: a15ea7fc-09dc-4a7f-ad61-958b5adf076e
+	dataCategory: Time
+
+	column date_key
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: f6172d6c-edfe-4e5f-89c8-2a6f00f0f5bf
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		lineageTag: d332cd74-d0af-4d24-b151-cf04537b3622
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: string
+		lineageTag: 39d8ab19-399f-42a6-8eda-b9304d9f9e93
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column month_number
+		dataType: int64
+		isHidden
+		lineageTag: 47c49c65-b80a-41ac-b55b-a48bbc7916a0
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column month_name
+		dataType: string
+		lineageTag: 5963ca0a-3237-45a9-a9c9-c83fcf9a0a03
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+	column month_label
+		dataType: string
+		lineageTag: 9ac3db87-73be-4093-921f-0068d71f95fd
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: month_sort
+
+	column month_sort
+		dataType: int64
+		isHidden
+		lineageTag: 27588368-9f23-4251-af7b-0048ebc9d1a7
+		summarizeBy: none
+		sourceColumn: month_sort
+
+	column month_status
+		dataType: string
+		lineageTag: 477dc50a-16c5-4241-b6f3-cabd73ffcb18
+		summarizeBy: none
+		sourceColumn: month_status
+
+	column is_complete_month
+		dataType: int64
+		isHidden
+		lineageTag: c458ec24-89c4-4fd7-976b-14115b5844e4
+		summarizeBy: none
+		sourceColumn: is_complete_month
+
+	column is_trend_period
+		dataType: int64
+		lineageTag: f0bb0818-4cb2-42e3-9467-949a9b4dacce
+		summarizeBy: none
+		sourceColumn: is_trend_period
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\dim_date.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers,{{"date_key", type date}, {"year", Int64.Type}, {"quarter", type text}, {"month_number", Int64.Type}, {"month_name", type text}, {"month_label", type text}, {"month_sort", Int64.Type}, {"month_status", type text}, {"is_complete_month", Int64.Type}, {"is_trend_period", Int64.Type}}, "en-US")
+				in
+				    Typed
+

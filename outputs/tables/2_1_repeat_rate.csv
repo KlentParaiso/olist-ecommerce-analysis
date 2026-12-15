@@ -1,0 +1,3 @@
+﻿definition,repeat_customers,customers,repeat_rate_percent
+A: two or more delivered orders,2801,93358,3.0
+B: delivered orders bought on two or more different days,2015,93358,2.16

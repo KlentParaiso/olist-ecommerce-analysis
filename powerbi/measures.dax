@@ -1,0 +1,307 @@
+// =====================================================================
+// measures.dax: all measures for the Olist dashboard
+//
+// HOW TO USE
+// 1. Import the tables and create an empty table called _Measures
+//    (docs/dashboard_guide.md, steps 2 to 6).
+// 2. Open "DAX query view" on the left side of Power BI Desktop.
+// 3. Paste this whole file and click Run. The result at the bottom
+//    should match the KPI table in step 15 of the guide.
+// 4. Click "Update model with changes" to add the measures.
+// 5. Set the number formats (step 8 of the guide).
+//
+// MAIN RULES
+// - Sales = product prices of delivered orders. Freight is not included.
+//   Sales are not profit.
+// - Sales, orders and customers come from fact_order_items, so every
+//   filter works on them: date, location, category, seller, segment.
+// - Delivery results come from fact_orders (one row per order).
+// - Seller delivery results come from fact_seller_orders.
+// - A delivery is late when it arrives after the promised date.
+// =====================================================================
+
+DEFINE
+
+// ---------------------------------------------------------------------
+// 1. SALES
+// ---------------------------------------------------------------------
+
+// Product prices of delivered orders, without freight.
+MEASURE '_Measures'[Total Sales] =
+    CALCULATE ( SUM ( fact_order_items[price] ), fact_order_items[is_delivered] = 1 )
+
+// Delivered orders. An order with three items counts once.
+MEASURE '_Measures'[Total Orders] =
+    CALCULATE (
+        DISTINCTCOUNT ( fact_order_items[order_id] ),
+        fact_order_items[is_delivered] = 1
+    )
+
+// People with at least one delivered order.
+MEASURE '_Measures'[Unique Customers] =
+    CALCULATE (
+        DISTINCTCOUNT ( fact_order_items[customer_unique_id] ),
+        fact_order_items[is_delivered] = 1
+    )
+
+MEASURE '_Measures'[Average Order Value] =
+    DIVIDE ( [Total Sales], [Total Orders] )
+
+// February to July 2018 against February to July 2017. These are the only
+// months that are complete in both years. It ignores the Year slicer.
+MEASURE '_Measures'[Sales Growth Feb-Jul] =
+    VAR Sales2018 =
+        CALCULATE (
+            [Total Sales],
+            REMOVEFILTERS ( dim_date ),
+            dim_date[year] = 2018,
+            dim_date[month_number] >= 2,
+            dim_date[month_number] <= 7
+        )
+    VAR Sales2017 =
+        CALCULATE (
+            [Total Sales],
+            REMOVEFILTERS ( dim_date ),
+            dim_date[year] = 2017,
+            dim_date[month_number] >= 2,
+            dim_date[month_number] <= 7
+        )
+    RETURN
+        DIVIDE ( Sales2018 - Sales2017, Sales2017 )
+
+// Part of sales from one region. It respects the Region and State slicers.
+MEASURE '_Measures'[Region Share of Sales] =
+    DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALLSELECTED ( dim_location ) ) )
+
+// Part of sales from one category, out of all categories.
+MEASURE '_Measures'[Category Share of Sales] =
+    DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( dim_product ) ) )
+
+// ---------------------------------------------------------------------
+// 2. CUSTOMERS
+// The repeat flags and RFM segments are fixed. They use all delivered
+// orders, even when you filter one year.
+// ---------------------------------------------------------------------
+
+// Customers with two or more delivered orders.
+MEASURE '_Measures'[Repeat Customers] =
+    CALCULATE ( [Unique Customers], KEEPFILTERS ( dim_customer[is_repeat_customer] = 1 ) )
+
+MEASURE '_Measures'[Repeat Customer Rate] =
+    DIVIDE ( [Repeat Customers], [Unique Customers] )
+
+// Stricter rule: the orders must be on different days.
+MEASURE '_Measures'[Repeat Rate Different Days] =
+    DIVIDE (
+        CALCULATE (
+            [Unique Customers],
+            KEEPFILTERS ( dim_customer[is_repeat_on_different_days] = 1 )
+        ),
+        [Unique Customers]
+    )
+
+MEASURE '_Measures'[Segment Share of Customers] =
+    DIVIDE (
+        [Unique Customers],
+        CALCULATE ( [Unique Customers], REMOVEFILTERS ( dim_customer ) )
+    )
+
+MEASURE '_Measures'[Segment Share of Sales] =
+    DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( dim_customer ) ) )
+
+// ---------------------------------------------------------------------
+// 3. CUSTOMER SATISFACTION
+// The review score is stored once per order, in fact_orders. TREATAS
+// passes the selected orders to fact_orders, so the score also works by
+// category. An order with two categories counts once in each of them.
+// ---------------------------------------------------------------------
+
+// Delivered orders that have a review.
+MEASURE '_Measures'[Reviewed Orders] =
+    CALCULATE (
+        COUNT ( fact_orders[review_score] ),
+        fact_orders[is_delivered] = 1,
+        TREATAS ( VALUES ( fact_order_items[order_id] ), fact_orders[order_id] )
+    )
+
+MEASURE '_Measures'[Average Review Score] =
+    CALCULATE (
+        AVERAGE ( fact_orders[review_score] ),
+        fact_orders[is_delivered] = 1,
+        TREATAS ( VALUES ( fact_order_items[order_id] ), fact_orders[order_id] )
+    )
+
+// A low score is 1 or 2 stars.
+MEASURE '_Measures'[Low Score Share] =
+    DIVIDE (
+        CALCULATE ( [Reviewed Orders], KEEPFILTERS ( fact_orders[review_score] <= 2 ) ),
+        [Reviewed Orders]
+    )
+
+// Share of each star rating, for the score chart.
+MEASURE '_Measures'[Score Share of Reviews] =
+    DIVIDE (
+        [Reviewed Orders],
+        CALCULATE ( [Reviewed Orders], REMOVEFILTERS ( fact_orders[review_score] ) )
+    )
+
+// Blank when a category has fewer than 100 reviewed orders.
+MEASURE '_Measures'[Category Review Score] =
+    IF ( [Reviewed Orders] >= 100, [Average Review Score] )
+
+// ---------------------------------------------------------------------
+// 4. SELLER SALES CONCENTRATION
+// Seller groups are fixed. They rank sellers by all delivered sales.
+// ---------------------------------------------------------------------
+
+// Sellers with at least one delivered order.
+MEASURE '_Measures'[Active Sellers] =
+    CALCULATE (
+        DISTINCTCOUNT ( fact_order_items[seller_id] ),
+        fact_order_items[is_delivered] = 1
+    )
+
+MEASURE '_Measures'[Seller Group Share of Sales] =
+    DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( dim_seller ) ) )
+
+MEASURE '_Measures'[Top 10% Seller Share] =
+    DIVIDE (
+        CALCULATE ( [Total Sales], KEEPFILTERS ( dim_seller[is_top_10_percent] = 1 ) ),
+        [Total Sales]
+    )
+
+// ---------------------------------------------------------------------
+// 5. DELIVERY
+// ---------------------------------------------------------------------
+
+// Delivered orders with both a delivery date and a promised date.
+MEASURE '_Measures'[Measured Deliveries] =
+    CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_delivery_measurable] = 1 )
+
+MEASURE '_Measures'[Late Orders] =
+    CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_late] = 1 )
+
+// "+ 0" shows 0% instead of a blank when no order was late.
+MEASURE '_Measures'[Late Delivery Rate] =
+    DIVIDE ( [Late Orders] + 0, [Measured Deliveries] )
+
+MEASURE '_Measures'[On-Time Delivery Rate] =
+    DIVIDE ( [Measured Deliveries] - [Late Orders], [Measured Deliveries] )
+
+// Days from purchase to delivery.
+MEASURE '_Measures'[Average Delivery Days] =
+    CALCULATE (
+        AVERAGE ( fact_orders[delivery_days] ),
+        fact_orders[is_delivery_measurable] = 1
+    )
+
+MEASURE '_Measures'[Median Delivery Days] =
+    CALCULATE (
+        MEDIAN ( fact_orders[delivery_days] ),
+        fact_orders[is_delivery_measurable] = 1
+    )
+
+// How many days before the promised date orders arrive, on average.
+MEASURE '_Measures'[Average Days Early] =
+    - CALCULATE (
+        AVERAGE ( fact_orders[days_after_promise] ),
+        fact_orders[is_delivery_measurable] = 1
+    )
+
+// Same value in every month. It is the dashed line in the trend chart.
+MEASURE '_Measures'[Late Rate, All Months Shown] =
+    CALCULATE ( [Late Delivery Rate], ALLSELECTED ( dim_date ) )
+
+// ---------------------------------------------------------------------
+// 6. SELLER SHIPPING
+// These measures use fact_seller_orders: one row per order and seller.
+// The shipping limit is checked only for orders with one seller.
+// ---------------------------------------------------------------------
+
+MEASURE '_Measures'[Seller Measured Orders] =
+    CALCULATE (
+        COUNTROWS ( fact_seller_orders ),
+        fact_seller_orders[is_delivery_measurable] = 1
+    )
+
+MEASURE '_Measures'[Seller Late Rate] =
+    DIVIDE (
+        CALCULATE ( COUNTROWS ( fact_seller_orders ), fact_seller_orders[is_late] = 1 ) + 0,
+        [Seller Measured Orders]
+    )
+
+// Orders given to the carrier after the seller's shipping limit.
+MEASURE '_Measures'[Missed Shipping Limit Rate] =
+    AVERAGE ( fact_seller_orders[missed_shipping_limit] )
+
+MEASURE '_Measures'[Seller Review Score] =
+    CALCULATE (
+        AVERAGE ( fact_seller_orders[review_score] ),
+        fact_seller_orders[is_delivered] = 1
+    )
+
+MEASURE '_Measures'[Late Rate, Limit Missed] =
+    CALCULATE ( [Seller Late Rate], fact_seller_orders[missed_shipping_limit] = 1 )
+
+// "==" is needed here. A single "=" also counts blank values as 0, and
+// blank means that the shipping limit could not be checked.
+MEASURE '_Measures'[Late Rate, Limit Met] =
+    CALCULATE ( [Seller Late Rate], fact_seller_orders[missed_shipping_limit] == 0 )
+
+// ---------------------------------------------------------------------
+// 7. LABELS AND COLOURS
+// ---------------------------------------------------------------------
+
+// First and last purchase date of the delivered orders shown.
+MEASURE '_Measures'[Data Period] =
+    VAR FirstDay =
+        CALCULATE (
+            MIN ( fact_order_items[purchase_date] ),
+            fact_order_items[is_delivered] = 1
+        )
+    VAR LastDay =
+        CALCULATE (
+            MAX ( fact_order_items[purchase_date] ),
+            fact_order_items[is_delivered] = 1
+        )
+    RETURN
+        IF (
+            ISBLANK ( FirstDay ),
+            "No delivered orders for these filters",
+            "Delivered orders bought from " & FORMAT ( FirstDay, "d mmm yyyy", "en-US" )
+                & " to " & FORMAT ( LastDay, "d mmm yyyy", "en-US" )
+        )
+
+// Light blue for incomplete months, dark blue for complete months.
+MEASURE '_Measures'[Month Colour] =
+    IF ( MAX ( dim_date[is_complete_month] ) = 1, "#1757AC", "#9DC8F7" )
+
+// ---------------------------------------------------------------------
+// KPI CHECK: run this with no filters and compare with the guide.
+// ---------------------------------------------------------------------
+EVALUATE
+UNION (
+    ROW ( "KPI", "Total Sales",                "Value", [Total Sales] ),
+    ROW ( "KPI", "Total Orders",               "Value", [Total Orders] ),
+    ROW ( "KPI", "Unique Customers",           "Value", [Unique Customers] ),
+    ROW ( "KPI", "Average Order Value",        "Value", [Average Order Value] ),
+    ROW ( "KPI", "Sales Growth Feb-Jul",       "Value", [Sales Growth Feb-Jul] ),
+    ROW ( "KPI", "Repeat Customers",           "Value", [Repeat Customers] ),
+    ROW ( "KPI", "Repeat Customer Rate",       "Value", [Repeat Customer Rate] ),
+    ROW ( "KPI", "Repeat Rate Different Days", "Value", [Repeat Rate Different Days] ),
+    ROW ( "KPI", "Reviewed Orders",            "Value", [Reviewed Orders] ),
+    ROW ( "KPI", "Average Review Score",       "Value", [Average Review Score] ),
+    ROW ( "KPI", "Low Score Share",            "Value", [Low Score Share] ),
+    ROW ( "KPI", "Active Sellers",             "Value", [Active Sellers] ),
+    ROW ( "KPI", "Top 10% Seller Share",       "Value", [Top 10% Seller Share] ),
+    ROW ( "KPI", "Measured Deliveries",        "Value", [Measured Deliveries] ),
+    ROW ( "KPI", "Late Orders",                "Value", [Late Orders] ),
+    ROW ( "KPI", "Late Delivery Rate",         "Value", [Late Delivery Rate] ),
+    ROW ( "KPI", "On-Time Delivery Rate",      "Value", [On-Time Delivery Rate] ),
+    ROW ( "KPI", "Average Delivery Days",      "Value", [Average Delivery Days] ),
+    ROW ( "KPI", "Median Delivery Days",       "Value", [Median Delivery Days] ),
+    ROW ( "KPI", "Average Days Early",         "Value", [Average Days Early] ),
+    ROW ( "KPI", "Missed Shipping Limit Rate", "Value", [Missed Shipping Limit Rate] ),
+    ROW ( "KPI", "Late Rate, Limit Missed",    "Value", [Late Rate, Limit Missed] ),
+    ROW ( "KPI", "Late Rate, Limit Met",       "Value", [Late Rate, Limit Met] )
+)
