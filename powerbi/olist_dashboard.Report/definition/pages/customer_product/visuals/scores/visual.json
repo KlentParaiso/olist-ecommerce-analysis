@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "scores",
   "position": {
-    "x": 648,
-    "y": 180,
-    "z": 25000,
-    "height": 212,
-    "width": 608,
-    "tabOrder": 25000
+    "x": 32,
+    "y": 484,
+    "z": 37000,
+    "height": 194,
+    "width": 232,
+    "tabOrder": 37000
   },
   "visual": {
     "visualType": "columnChart",
@@ -146,7 +146,154 @@
                   "Value": "true"
                 }
               }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stars'"
+                }
+              }
+            },
+            "titleFontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "titleFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#526070'"
+                    }
+                  }
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
             }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Average Review Score"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "2.5D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#B42318'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Average Review Score"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "3.5D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#AAB7C4'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 2,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Average Review Score"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "3.5D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#087F8C'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ]
@@ -165,7 +312,32 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customer satisfaction: share of orders by review score'"
+                  "Value": "'Orders by review score'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Takeaway Scores"
                 }
               }
             }
@@ -178,7 +350,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Column chart of the share of orders with one to five stars'"
+                  "Value": "'Column chart of the share of reviewed orders for each star rating'"
                 }
               }
             }
@@ -191,7 +363,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f6568380765175807575",
+        "name": "f_reviewedorders",
         "field": {
           "Measure": {
             "Expression": {

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "period",
   "position": {
-    "x": 12,
-    "y": 36,
-    "z": 3000,
-    "width": 600,
-    "height": 26,
-    "tabOrder": 3000
+    "x": 20,
+    "y": 42,
+    "z": 2000,
+    "width": 560,
+    "height": 28,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -56,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#526070'"
                     }
                   }
                 }
@@ -113,25 +113,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fillColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0E3D7E'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }
@@ -176,7 +158,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'First and last purchase date of the orders shown'"
+                  "Value": "'Period of the orders shown'"
                 }
               }
             }

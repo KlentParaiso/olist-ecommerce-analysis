@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "title",
   "position": {
-    "x": 24,
-    "y": 2,
-    "z": 27000,
-    "width": 600,
-    "height": 34,
-    "tabOrder": 27000
+    "x": 32,
+    "y": 11,
+    "z": 41000,
+    "width": 560,
+    "height": 36,
+    "tabOrder": 41000
   },
   "visual": {
     "visualType": "textbox",
@@ -22,8 +22,8 @@
                     "value": "Delivery & Operational Performance",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "18pt",
-                      "color": "#FFFFFF"
+                      "fontSize": "17pt",
+                      "color": "#182230"
                     }
                   }
                 ]

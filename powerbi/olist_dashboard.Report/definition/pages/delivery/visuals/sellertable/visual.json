@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "sellertable",
   "position": {
-    "x": 648,
-    "y": 404,
-    "z": 38000,
-    "height": 268,
-    "width": 608,
-    "tabOrder": 38000
+    "x": 32,
+    "y": 438,
+    "z": 60000,
+    "height": 239,
+    "width": 846,
+    "tabOrder": 60000
   },
   "visual": {
     "visualType": "tableEx",
@@ -133,7 +133,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "200D"
                 }
               }
             }
@@ -147,7 +147,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "55D"
+                  "Value": "90D"
                 }
               }
             }
@@ -161,7 +161,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "65D"
+                  "Value": "90D"
                 }
               }
             }
@@ -175,7 +175,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80D"
+                  "Value": "180D"
                 }
               }
             }
@@ -203,7 +203,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "95D"
+                  "Value": "110D"
                 }
               }
             }
@@ -264,6 +264,55 @@
                   "Value": "true"
                 }
               }
+            },
+            "dataBars": {
+              "positiveColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#F0CFCB'"
+                      }
+                    }
+                  }
+                }
+              },
+              "negativeColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#F0CFCB'"
+                      }
+                    }
+                  }
+                }
+              },
+              "axisColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#D8DFE7'"
+                      }
+                    }
+                  }
+                }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
             }
           },
           "selector": {
@@ -326,6 +375,114 @@
             "metadata": "_Measures.Seller Review Score"
           }
         }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 2,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Missed Shipping Limit Rate"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0.2D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#B42318'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Missed Shipping Limit Rate"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Seller Review Score"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "3.495D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#B42318'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Seller Review Score"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -342,41 +499,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Seller shipping performance (50 or more orders)'"
+                  "Value": "'Seller shipping performance'"
                 }
               }
             }
           }
         }
       ],
-      "padding": [
+      "subTitle": [
         {
           "properties": {
-            "top": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "true"
                 }
               }
             },
-            "bottom": {
+            "text": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
-                }
-              }
-            },
-            "left": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "right": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
+                  "Value": "'Sellers with 50 or more orders. Red = 20% or more shipped after the limit, or a review score below 3.50.'"
                 }
               }
             }
@@ -389,7 +532,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Table of sellers with 50 or more orders, with late rate and review score'"
+                  "Value": "'Table with late rate, missed shipping limits and review score for each seller with 50 or more orders'"
                 }
               }
             }
@@ -402,7 +545,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f4947859595333944936",
+        "name": "f_sellermeasuredorders",
         "field": {
           "Measure": {
             "Expression": {

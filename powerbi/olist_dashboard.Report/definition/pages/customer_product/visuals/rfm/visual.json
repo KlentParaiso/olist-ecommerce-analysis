@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "rfm",
   "position": {
-    "x": 24,
-    "y": 404,
-    "z": 22000,
-    "height": 268,
-    "width": 608,
-    "tabOrder": 22000
+    "x": 32,
+    "y": 174,
+    "z": 34000,
+    "height": 284,
+    "width": 496,
+    "tabOrder": 34000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -132,7 +132,14 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "45L"
+                  "Value": "48L"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
                 }
               }
             }
@@ -147,7 +154,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#9DC8F7'"
+                      "Value": "'#AAB7C4'"
                     }
                   }
                 }
@@ -165,7 +172,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1757AC'"
+                      "Value": "'#087F8C'"
                     }
                   }
                 }
@@ -192,7 +199,32 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'RFM segments (fixed groups): share of customers and sales'"
+                  "Value": "'Customer segments: share of customers and sales'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Takeaway Segments"
                 }
               }
             }
@@ -205,7 +237,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bar chart comparing six customer segments'"
+                  "Value": "'Bar chart comparing the share of customers and the share of sales for each customer segment'"
                 }
               }
             }

@@ -1,44 +1,44 @@
 {
-  "name": "Olist Corporate Blue",
+  "name": "Olist Report",
   "dataColors": [
-    "#1757AC",
-    "#F47230",
-    "#00B894",
-    "#9DC8F7",
-    "#0E3D7E",
-    "#666666",
-    "#257DE0",
-    "#C4C4C4"
+    "#087F8C",
+    "#AAB7C4",
+    "#B42318",
+    "#182230",
+    "#526070",
+    "#6FAFB7",
+    "#CBD5E1",
+    "#D59A94"
   ],
   "background": "#FFFFFF",
-  "foreground": "#191919",
-  "tableAccent": "#1757AC",
-  "good": "#0AAC23",
-  "neutral": "#FBB315",
-  "bad": "#DC3C3D",
-  "maximum": "#0E3D7E",
-  "center": "#9DC8F7",
-  "minimum": "#EAF3FD",
+  "foreground": "#182230",
+  "tableAccent": "#CBD5E1",
+  "good": "#087F8C",
+  "neutral": "#AAB7C4",
+  "bad": "#B42318",
+  "maximum": "#087F8C",
+  "center": "#9CCBD0",
+  "minimum": "#E3F0F2",
   "textClasses": {
     "callout": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 22,
-      "color": "#0E3D7E"
+      "fontSize": 20,
+      "color": "#182230"
     },
     "title": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 12,
-      "color": "#0E3D7E"
+      "fontSize": 11,
+      "color": "#182230"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 10,
-      "color": "#191919"
+      "fontSize": 9,
+      "color": "#182230"
     },
     "label": {
       "fontFace": "Segoe UI",
       "fontSize": 9,
-      "color": "#555555"
+      "color": "#526070"
     }
   },
   "visualStyles": {
@@ -46,24 +46,13 @@
       "*": {
         "background": [
           {
-            "show": true,
-            "color": {
-              "solid": {
-                "color": "#FFFFFF"
-              }
-            },
-            "transparency": 0
+            "show": false
           }
         ],
         "border": [
           {
-            "show": true,
-            "color": {
-              "solid": {
-                "color": "#DFE4EA"
-              }
-            },
-            "radius": 8
+            "show": false,
+            "radius": 0
           }
         ],
         "dropShadow": [
@@ -75,10 +64,10 @@
           {
             "show": true,
             "fontFamily": "Segoe UI Semibold",
-            "fontSize": 12,
+            "fontSize": 11,
             "fontColor": {
               "solid": {
-                "color": "#0E3D7E"
+                "color": "#182230"
               }
             },
             "alignment": "left",
@@ -91,23 +80,30 @@
             "fontSize": 9,
             "fontColor": {
               "solid": {
-                "color": "#555555"
+                "color": "#526070"
               }
-            }
+            },
+            "titleWrap": true
           }
         ],
         "padding": [
           {
-            "top": 8,
-            "bottom": 6,
-            "left": 12,
-            "right": 12
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
           }
         ],
         "categoryAxis": [
           {
             "showAxisTitle": false,
-            "gridlineShow": false
+            "gridlineShow": false,
+            "fontSize": 9,
+            "labelColor": {
+              "solid": {
+                "color": "#526070"
+              }
+            }
           }
         ],
         "valueAxis": [
@@ -116,16 +112,38 @@
             "gridlineShow": true,
             "gridlineColor": {
               "solid": {
-                "color": "#E7E7E7"
+                "color": "#E6EBF0"
               }
             },
-            "gridlineStyle": "solid"
+            "gridlineStyle": "solid",
+            "fontSize": 9,
+            "labelColor": {
+              "solid": {
+                "color": "#526070"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "fontSize": 9,
+            "color": {
+              "solid": {
+                "color": "#182230"
+              }
+            }
           }
         ],
         "legend": [
           {
             "position": "Top",
-            "showTitle": false
+            "showTitle": false,
+            "fontSize": 9,
+            "labelColor": {
+              "solid": {
+                "color": "#526070"
+              }
+            }
           }
         ]
       }
@@ -136,7 +154,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F3F5F8"
+                "color": "#FFFFFF"
               }
             },
             "transparency": 0
@@ -146,7 +164,7 @@
           {
             "color": {
               "solid": {
-                "color": "#E6EAF0"
+                "color": "#F1F5F9"
               }
             },
             "transparency": 0
@@ -262,12 +280,29 @@
         ]
       }
     },
-    "lineChart": {
+    "shape": {
       "*": {
-        "lineStyles": [
+        "background": [
           {
-            "strokeWidth": 2,
-            "showMarker": false
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
           }
         ]
       }
@@ -280,10 +315,15 @@
             "gridHorizontal": true,
             "gridHorizontalColor": {
               "solid": {
-                "color": "#E7E7E7"
+                "color": "#E6EBF0"
               }
             },
-            "rowPadding": 2
+            "rowPadding": 3,
+            "outlineColor": {
+              "solid": {
+                "color": "#CBD5E1"
+              }
+            }
           }
         ],
         "columnHeaders": [
@@ -292,12 +332,12 @@
             "fontSize": 9,
             "fontColor": {
               "solid": {
-                "color": "#0E3D7E"
+                "color": "#182230"
               }
             },
             "backColor": {
               "solid": {
-                "color": "#EAF3FD"
+                "color": "#F1F5F9"
               }
             },
             "wordWrap": true
@@ -306,6 +346,16 @@
         "values": [
           {
             "fontSize": 9,
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#182230"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#182230"
+              }
+            },
             "backColorPrimary": {
               "solid": {
                 "color": "#FFFFFF"

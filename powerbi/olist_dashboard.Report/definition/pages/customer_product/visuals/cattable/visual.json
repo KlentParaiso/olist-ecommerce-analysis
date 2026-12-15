@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cattable",
   "position": {
-    "x": 648,
-    "y": 404,
-    "z": 24000,
-    "height": 268,
-    "width": 608,
-    "tabOrder": 24000
+    "x": 568,
+    "y": 174,
+    "z": 40000,
+    "height": 492,
+    "width": 680,
+    "tabOrder": 40000
   },
   "visual": {
     "visualType": "tableEx",
@@ -118,7 +118,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "215D"
+                  "Value": "210D"
                 }
               }
             }
@@ -132,7 +132,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "105D"
+                  "Value": "170D"
                 }
               }
             }
@@ -146,7 +146,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "95D"
+                  "Value": "100D"
                 }
               }
             }
@@ -160,7 +160,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "65D"
+                  "Value": "75D"
                 }
               }
             }
@@ -174,7 +174,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "85D"
+                  "Value": "95D"
                 }
               }
             }
@@ -207,6 +207,55 @@
                   "Value": "true"
                 }
               }
+            },
+            "dataBars": {
+              "positiveColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#B9DADE'"
+                      }
+                    }
+                  }
+                }
+              },
+              "negativeColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#B9DADE'"
+                      }
+                    }
+                  }
+                }
+              },
+              "axisColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#D8DFE7'"
+                      }
+                    }
+                  }
+                }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
             }
           },
           "selector": {
@@ -298,9 +347,59 @@
           }
         }
       ],
-      "columnHeaders": [
+      "values": [
         {
-          "properties": {}
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Category Review Score"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "3.995D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#B42318'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Category Review Score"
+          }
         }
       ]
     },
@@ -325,34 +424,20 @@
           }
         }
       ],
-      "padding": [
+      "subTitle": [
         {
           "properties": {
-            "top": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "true"
                 }
               }
             },
-            "bottom": {
+            "text": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
-                }
-              }
-            },
-            "left": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "right": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
+                  "Value": "'Red = review score below 4.00. Scores need at least 100 reviewed orders.'"
                 }
               }
             }
@@ -365,7 +450,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Table with sales, orders and review score for each category'"
+                  "Value": "'Table with sales, orders and review score for each product category'"
                 }
               }
             }
@@ -378,7 +463,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f5406178370457599289",
+        "name": "f_totalorders",
         "field": {
           "Measure": {
             "Expression": {
@@ -424,62 +509,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "dbcb70f073f51166c0ef",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_product"
-              }
-            },
-            "Property": "category"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "7ad8b81aab206edb17e4",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Sales"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "54fa3ac19aa15f0e6d56",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Category Share of Sales"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "4b35c0a4be0f0d981e44",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Category Review Score"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

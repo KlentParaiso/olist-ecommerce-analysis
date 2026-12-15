@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "timing",
   "position": {
-    "x": 24,
-    "y": 404,
-    "z": 37000,
-    "height": 268,
-    "width": 608,
-    "tabOrder": 37000
+    "x": 908,
+    "y": 438,
+    "z": 61000,
+    "height": 244,
+    "width": 340,
+    "tabOrder": 61000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "barChart",
     "query": {
       "queryState": {
         "Category": {
@@ -135,6 +135,100 @@
             }
           }
         }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 2,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Late Delivery Rate"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0.5D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#B42318'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Late Delivery Rate"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0.5D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#087F8C'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -151,7 +245,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average review score by days before or after the promised date'"
+                  "Value": "'Review score by days early or late'"
                 }
               }
             }
@@ -170,8 +264,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Late orders have lower scores. This does not prove the cause.'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Takeaway Timing"
                 }
               }
             }
@@ -184,7 +283,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Column chart of review scores for early, on-time and late orders'"
+                  "Value": "'Bar chart of the average review score, from 15 or more days early to 15 or more days late'"
                 }
               }
             }
@@ -197,7 +296,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f2529047096389713692",
+        "name": "f_measureddeliveries",
         "field": {
           "Measure": {
             "Expression": {

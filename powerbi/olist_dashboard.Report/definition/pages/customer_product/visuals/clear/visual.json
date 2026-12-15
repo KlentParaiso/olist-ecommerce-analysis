@@ -3,11 +3,11 @@
   "name": "clear",
   "position": {
     "x": 1160,
-    "y": 26,
-    "z": 19000,
-    "width": 104,
-    "height": 28,
-    "tabOrder": 19000
+    "y": 35,
+    "z": 25000,
+    "width": 88,
+    "height": 26,
+    "tabOrder": 25000
   },
   "visual": {
     "visualType": "actionButton",
@@ -51,9 +51,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0E3D7E'"
+                      "Value": "'#087F8C'"
                     }
                   }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
@@ -67,7 +74,14 @@
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'center'"
+                  "Value": "'right'"
+                }
+              }
+            },
+            "rightMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
                 }
               }
             }
@@ -83,35 +97,10 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "fillColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],

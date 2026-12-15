@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "note",
   "position": {
-    "x": 24,
-    "y": 678,
-    "z": 21000,
-    "width": 1232,
-    "height": 36,
-    "tabOrder": 21000
+    "x": 32,
+    "y": 690,
+    "z": 33000,
+    "width": 1216,
+    "height": 18,
+    "tabOrder": 33000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "All-time and fixed = repeat status, RFM segments and seller groups use all orders in the data. The Year filter changes which orders are counted, but not these groups. Category review scores need 100 or more reviewed orders.",
+                    "value": "Repeat status, customer segments and seller groups are fixed. They use all orders in the data. The Year filter changes which orders are counted, but not these groups.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#555555"
+                      "fontSize": "8pt",
+                      "color": "#526070"
                     }
                   }
                 ]

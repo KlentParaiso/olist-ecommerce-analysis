@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "sellers",
   "position": {
-    "x": 24,
-    "y": 180,
-    "z": 23000,
-    "height": 212,
-    "width": 608,
-    "tabOrder": 23000
+    "x": 296,
+    "y": 484,
+    "z": 39000,
+    "height": 194,
+    "width": 232,
+    "tabOrder": 39000
   },
   "visual": {
     "visualType": "barChart",
@@ -142,6 +142,26 @@
             }
           }
         }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "45L"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "45D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -177,8 +197,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Fixed groups: sellers ranked by their sales in all years'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Takeaway Seller Groups"
                 }
               }
             }
@@ -191,7 +216,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bar chart showing how much of sales comes from each seller group'"
+                  "Value": "'Bar chart of the share of sales for each seller group'"
                 }
               }
             }

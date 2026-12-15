@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "note",
   "position": {
-    "x": 24,
-    "y": 678,
-    "z": 34000,
-    "width": 1232,
-    "height": 36,
-    "tabOrder": 34000
+    "x": 32,
+    "y": 690,
+    "z": 54000,
+    "width": 1216,
+    "height": 18,
+    "tabOrder": 54000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "* Incomplete month. January 2017 starts on the 5th. August 2018 has very few orders after the 21st. Late = delivered after the promised date. 8 delivered orders have no delivery date and are not included in delivery results. The monthly chart starts in January 2017.",
+                    "value": "Late = delivered after the promised date. 8 delivered orders have no delivery date and are not included. * = incomplete month. The sentence about the three months ignores the Year filter.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#555555"
+                      "fontSize": "8pt",
+                      "color": "#526070"
                     }
                   }
                 ]

@@ -1,40 +1,31 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "header",
+  "name": "rule_kpi_2",
   "position": {
-    "x": 0,
-    "y": 0,
-    "z": 1000,
-    "width": 1280,
-    "height": 64,
-    "tabOrder": 1000
+    "x": 516,
+    "y": 94,
+    "z": 29000,
+    "width": 1,
+    "height": 48,
+    "tabOrder": 29000
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "shape",
     "objects": {
-      "general": [
+      "shape": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#FFFFFF"
-                    }
-                  }
-                ]
+            "tileShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rectangle'"
+                }
               }
-            ]
+            }
           }
         }
-      ]
-    },
-    "visualContainerObjects": {
-      "background": [
+      ],
+      "fill": [
         {
           "properties": {
             "show": {
@@ -43,13 +34,17 @@
                   "Value": "true"
                 }
               }
-            },
-            "color": {
+            }
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0E3D7E'"
+                      "Value": "'#D8DFE7'"
                     }
                   }
                 }
@@ -62,10 +57,13 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ],
-      "border": [
+      "outline": [
         {
           "properties": {
             "show": {

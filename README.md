@@ -24,7 +24,7 @@ An end-to-end data analysis of 96,478 delivered orders from Olist, a Brazilian e
 |---|---|
 | **Python** (pandas, matplotlib) | Data cleaning, validation and charts |
 | **SQL** (SQLite) | Star schema database, main analysis and checks |
-| **Power BI** (DAX) | Three-page dashboard with 36 measures |
+| **Power BI** (DAX) | Three-page dashboard with 45 measures |
 | **Claude Code** | AI assistance ([details](docs/ai_assistance.md)) |
 
 ## Dashboard

@@ -300,10 +300,206 @@ table _Measures
 		displayFolder: 7 Labels and colours
 		lineageTag: 7ab115a5-5c59-4a2e-aaba-04b3e6c9bb46
 
-	/// Light blue for incomplete months, dark blue for complete months.
-	measure 'Month Colour' = IF ( MAX ( dim_date[is_complete_month] ) = 1, "#1757AC", "#9DC8F7" )
+	/// Teal for complete months, gray for incomplete months.
+	measure 'Month Colour' = IF ( MAX ( dim_date[is_complete_month] ) = 1, "#087F8C", "#CBD5E1" )
 		displayFolder: 7 Labels and colours
 		lineageTag: c9898791-4b6f-47f9-9710-49ba5b9ab76a
+
+	/// Compares the last three complete months with the three before. Needs 50 orders in both periods. Fixed period: it ignores the Year filter.
+	measure 'Takeaway Recent Sales' =
+			VAR RecentSales =
+			    CALCULATE (
+			        [Total Sales],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[year] = 2018,
+			        dim_date[month_number] IN { 5, 6, 7 }
+			    )
+			VAR PriorSales =
+			    CALCULATE (
+			        [Total Sales],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[year] = 2018,
+			        dim_date[month_number] IN { 2, 3, 4 }
+			    )
+			VAR RecentOrders =
+			    CALCULATE (
+			        [Total Orders],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[year] = 2018,
+			        dim_date[month_number] IN { 5, 6, 7 }
+			    )
+			VAR PriorOrders =
+			    CALCULATE (
+			        [Total Orders],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[year] = 2018,
+			        dim_date[month_number] IN { 2, 3, 4 }
+			    )
+			VAR Change = DIVIDE ( RecentSales - PriorSales, PriorSales )
+			RETURN
+			    IF (
+			        RecentOrders < 50 || PriorOrders < 50,
+			        "Too few orders to compare recent months.",
+			        "May-Jul 2018 was " & FORMAT ( ABS ( Change ), "0.0%", "en-US" )
+			            & IF ( Change < 0, " below", " above" ) & " Feb-Apr 2018."
+			    ) & " Gray with * = incomplete month."
+		displayFolder: 8 Takeaways
+		lineageTag: 9fd98019-baf4-5b9e-bd79-657e537def4e
+
+	/// Region with the most sales for the current filters.
+	measure 'Takeaway Top Region' =
+			VAR Regions =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_location[region] ), "@Sales", [Total Sales] ),
+			        [@Sales] > 0
+			    )
+			VAR TopRegion = TOPN ( 1, Regions, [@Sales], DESC )
+			RETURN
+			    IF (
+			        COUNTROWS ( Regions ) > 1,
+			        MAXX ( TopRegion, dim_location[region] ) & " brought in "
+			            & FORMAT ( DIVIDE ( MAXX ( TopRegion, [@Sales] ), [Total Sales] ), "0.0%", "en-US" )
+			            & " of sales.",
+			        "Only one region in this selection."
+			    )
+		displayFolder: 8 Takeaways
+		lineageTag: c4cd9f75-48b1-5793-a861-999d969a2dc3
+
+	/// Share of sales from the ten largest categories for the current filters.
+	measure 'Takeaway Top Categories' =
+			VAR Categories =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( VALUES ( dim_product[category] ), "@Sales", [Total Sales] ),
+			        REMOVEFILTERS ( dim_product )
+			    )
+			VAR TopSales = SUMX ( TOPN ( 10, Categories, [@Sales], DESC ), [@Sales] )
+			VAR AllSales = CALCULATE ( [Total Sales], REMOVEFILTERS ( dim_product ) )
+			RETURN
+			    IF (
+			        AllSales > 0,
+			        "The top 10 brought in " & FORMAT ( DIVIDE ( TopSales, AllSales ), "0.0%", "en-US" )
+			            & " of sales.",
+			        "No sales for these filters."
+			    )
+		displayFolder: 8 Takeaways
+		lineageTag: 7399d99e-e32c-5e4a-8afd-c296c101274c
+
+	/// High-value customers with one order: share of customers and of sales.
+	measure 'Takeaway Segments' =
+			VAR HighValueOneOrder =
+			    TREATAS (
+			        { "One order, recent, high value", "One order, not recent, high value" },
+			        dim_customer[rfm_segment]
+			    )
+			RETURN
+			    "High-value customers with one order: "
+			        & FORMAT ( CALCULATE ( [Segment Share of Customers], HighValueOneOrder ) + 0, "0.0%", "en-US" )
+			        & " of customers, "
+			        & FORMAT ( CALCULATE ( [Segment Share of Sales], HighValueOneOrder ) + 0, "0.0%", "en-US" )
+			        & " of sales."
+		displayFolder: 8 Takeaways
+		lineageTag: 35a510ce-0c68-544b-8bf0-c277109149e6
+
+	/// Share of reviewed orders with 4 or 5 stars.
+	measure 'Takeaway Scores' =
+			VAR Good =
+			    DIVIDE (
+			        CALCULATE ( [Reviewed Orders], KEEPFILTERS ( fact_orders[review_score] >= 4 ) ),
+			        [Reviewed Orders]
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( [Reviewed Orders] ),
+			        "No reviewed orders for these filters.",
+			        FORMAT ( Good + 0, "0.0%", "en-US" ) & " gave 4 or 5 stars."
+			    )
+		displayFolder: 8 Takeaways
+		lineageTag: 9450dfd9-af25-5b8c-b68b-d72192736706
+
+	/// Share of sales from the bottom half of sellers. The groups are fixed.
+	measure 'Takeaway Seller Groups' =
+			"The bottom half brought in "
+			    & FORMAT (
+			        CALCULATE ( [Seller Group Share of Sales], dim_seller[seller_group] = "Bottom 50%" ) + 0,
+			        "0.0%",
+			        "en-US"
+			    ) & " of sales."
+		displayFolder: 8 Takeaways
+		lineageTag: 5594ddf6-b2a2-574a-9133-dec0ec558600
+
+	/// Share of orders and late orders in three months. Needs 50 late orders. Fixed period: it ignores the Year filter.
+	measure 'Takeaway Peak Months' =
+			VAR AllLate =
+			    CALCULATE ( [Late Orders], REMOVEFILTERS ( dim_date ), dim_date[is_trend_period] = 1 )
+			VAR AllOrders =
+			    CALCULATE ( [Measured Deliveries], REMOVEFILTERS ( dim_date ), dim_date[is_trend_period] = 1 )
+			VAR PeakLate =
+			    CALCULATE (
+			        [Late Orders],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[month_label] IN { "Nov 17", "Feb 18", "Mar 18" }
+			    )
+			VAR PeakOrders =
+			    CALCULATE (
+			        [Measured Deliveries],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[month_label] IN { "Nov 17", "Feb 18", "Mar 18" }
+			    )
+			RETURN
+			    IF (
+			        AllLate >= 50,
+			        "Nov 2017, Feb 2018 and Mar 2018 had "
+			            & FORMAT ( DIVIDE ( PeakOrders, AllOrders ) + 0, "0.0%", "en-US" ) & " of orders and "
+			            & FORMAT ( DIVIDE ( PeakLate, AllLate ) + 0, "0.0%", "en-US" ) & " of late orders.",
+			        "Fewer than 50 late orders, so peaks are not compared."
+			    ) & " Red = 10% or more. Dashed line = all months shown."
+		displayFolder: 8 Takeaways
+		lineageTag: b3b39ab8-0657-53a8-9c83-780237cd73f5
+
+	/// Region with the highest late rate. Regions with fewer than 50 measured deliveries are ignored.
+	measure 'Takeaway Late Region' =
+			VAR Regions =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( dim_location[region] ),
+			            "@Rate", [Late Delivery Rate],
+			            "@Orders", [Measured Deliveries]
+			        ),
+			        [@Orders] >= 50
+			    )
+			VAR TopRegion = TOPN ( 1, Regions, [@Rate], DESC )
+			RETURN
+			    IF (
+			        COUNTROWS ( Regions ) > 1,
+			        MAXX ( TopRegion, dim_location[region] ) & ": "
+			            & FORMAT ( MAXX ( TopRegion, [@Rate] ), "0.0%", "en-US" ) & ". All regions: "
+			            & FORMAT ( [Late Delivery Rate], "0.0%", "en-US" ) & ".",
+			        "Not enough regions to compare."
+			    )
+		displayFolder: 8 Takeaways
+		lineageTag: d5c94a2e-c5d3-50b5-8905-da08a0ab7da5
+
+	/// Average review score of on-time and late orders. Needs 50 reviewed late orders.
+	measure 'Takeaway Timing' =
+			VAR OnTimeScore =
+			    CALCULATE (
+			        [Average Review Score],
+			        KEEPFILTERS ( fact_orders[is_late] == 0 ),
+			        KEEPFILTERS ( fact_orders[is_delivery_measurable] = 1 )
+			    )
+			VAR LateScore =
+			    CALCULATE ( [Average Review Score], KEEPFILTERS ( fact_orders[is_late] = 1 ) )
+			VAR LateReviews =
+			    CALCULATE ( [Reviewed Orders], KEEPFILTERS ( fact_orders[is_late] = 1 ) )
+			RETURN
+			    IF (
+			        LateReviews < 50 || ISBLANK ( OnTimeScore ),
+			        "Too few reviews of late orders to compare.",
+			        "On time: " & FORMAT ( OnTimeScore, "0.00", "en-US" ) & ". Late: "
+			            & FORMAT ( LateScore, "0.00", "en-US" ) & ". This does not prove the cause."
+			    )
+		displayFolder: 8 Takeaways
+		lineageTag: 3385aec0-8906-5a68-8468-e1ada74516aa
 
 	column x
 		dataType: string

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "category",
   "position": {
-    "x": 648,
-    "y": 404,
-    "z": 12000,
-    "height": 268,
-    "width": 608,
-    "tabOrder": 12000
+    "x": 908,
+    "y": 174,
+    "z": 19000,
+    "height": 504,
+    "width": 340,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "barChart",
@@ -79,7 +79,7 @@
               },
               "queryRef": "_Measures.Total Sales",
               "nativeQueryRef": "Total Sales",
-              "displayName": "Total sales"
+              "displayName": "Merchandise sales"
             }
           ]
         }
@@ -113,10 +113,17 @@
                 }
               }
             },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'OutsideEnd'"
+                }
+              }
+            },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000D"
+                  "Value": "0D"
                 }
               }
             },
@@ -156,7 +163,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "40L"
+                  "Value": "45L"
                 }
               }
             },
@@ -170,7 +177,7 @@
             "innerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "45D"
                 }
               }
             }
@@ -192,7 +199,32 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 product categories by sales (BRL)'"
+                  "Value": "'Top 10 product categories (BRL)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Takeaway Top Categories"
                 }
               }
             }
@@ -205,7 +237,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bar chart of the ten categories with the highest sales'"
+                  "Value": "'Bar chart of the ten product categories with the most sales'"
                 }
               }
             }
@@ -218,7 +250,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "ftop",
+        "name": "f_top",
         "field": {
           "Column": {
             "Expression": {

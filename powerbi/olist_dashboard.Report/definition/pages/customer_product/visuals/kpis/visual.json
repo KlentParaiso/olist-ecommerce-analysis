@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpis",
   "position": {
-    "x": 24,
-    "y": 76,
-    "z": 20000,
-    "width": 1232,
-    "height": 92,
-    "tabOrder": 20000
+    "x": 20,
+    "y": 84,
+    "z": 27000,
+    "width": 1240,
+    "height": 68,
+    "tabOrder": 27000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Repeat Customer Rate",
               "nativeQueryRef": "Repeat Customer Rate",
-              "displayName": "Repeat rate (all-time status)"
+              "displayName": "Repeat customers (all-time status)"
             },
             {
               "field": {
@@ -108,7 +108,7 @@
             "cellPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "16L"
+                  "Value": "0L"
                 }
               }
             }
@@ -128,7 +128,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "20D"
                 }
               }
             },
@@ -144,7 +144,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0E3D7E'"
+                      "Value": "'#182230'"
                     }
                   }
                 }
@@ -176,7 +176,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             },
@@ -185,7 +192,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#555555'"
+                      "Value": "'#526070'"
                     }
                   }
                 }
@@ -217,48 +224,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fillColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ],
-      "shapeCustomRectangle": [
-        {
-          "properties": {
-            "tileShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'rectangleRoundedByPixel'"
-                }
-              }
-            },
-            "rectangleRoundedCurve": {
-              "expr": {
-                "Literal": {
-                  "Value": "8L"
+                  "Value": "false"
                 }
               }
             }
@@ -274,18 +240,18 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
-            },
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#DFE4EA'"
-                    }
-                  }
+            }
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

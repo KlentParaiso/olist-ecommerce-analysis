@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "trend",
   "position": {
-    "x": 24,
-    "y": 180,
-    "z": 10000,
-    "height": 212,
-    "width": 1232,
-    "tabOrder": 10000
+    "x": 32,
+    "y": 174,
+    "z": 15000,
+    "height": 276,
+    "width": 846,
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "columnChart",
@@ -79,7 +79,7 @@
               },
               "queryRef": "_Measures.Total Sales",
               "nativeQueryRef": "Total Sales",
-              "displayName": "Total sales"
+              "displayName": "Merchandise sales"
             }
           ]
         }
@@ -109,21 +109,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
+                  "Value": "false"
                 }
               }
             }
@@ -136,14 +122,48 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
-            "gridlineShow": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "8D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "7.8D"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }
@@ -215,8 +235,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Light blue with * = incomplete month'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Takeaway Recent Sales"
                 }
               }
             }
@@ -229,7 +254,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Column chart of sales for each month from January 2017 to August 2018. The first and last month are incomplete.'"
+                  "Value": "'Column chart of merchandise sales for each month from January 2017 to August 2018'"
                 }
               }
             }
@@ -242,7 +267,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f6012341930164690327",
+        "name": "f_dim_dateis_trend_period",
         "field": {
           "Column": {
             "Expression": {

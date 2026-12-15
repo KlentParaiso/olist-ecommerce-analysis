@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "region",
   "position": {
-    "x": 24,
-    "y": 404,
-    "z": 11000,
-    "height": 268,
-    "width": 608,
-    "tabOrder": 11000
+    "x": 32,
+    "y": 478,
+    "z": 17000,
+    "height": 200,
+    "width": 846,
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "barChart",
@@ -79,7 +79,7 @@
               },
               "queryRef": "_Measures.Total Sales",
               "nativeQueryRef": "Total Sales",
-              "displayName": "Total sales"
+              "displayName": "Merchandise sales"
             }
           ]
         }
@@ -113,10 +113,17 @@
                 }
               }
             },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'OutsideEnd'"
+                }
+              }
+            },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000D"
+                  "Value": "0D"
                 }
               }
             },
@@ -149,6 +156,19 @@
             }
           }
         }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "35D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -165,7 +185,32 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Merchandise sales by customer region (BRL)'"
+                  "Value": "'Sales by customer region (BRL)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Takeaway Top Region"
                 }
               }
             }
@@ -178,7 +223,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bar chart comparing sales in the five regions of Brazil'"
+                  "Value": "'Bar chart of merchandise sales for each customer region'"
                 }
               }
             }

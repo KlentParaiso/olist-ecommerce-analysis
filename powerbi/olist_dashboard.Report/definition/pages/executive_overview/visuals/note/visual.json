@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "note",
   "position": {
-    "x": 24,
-    "y": 678,
-    "z": 9000,
-    "width": 1232,
-    "height": 36,
-    "tabOrder": 9000
+    "x": 32,
+    "y": 690,
+    "z": 14000,
+    "width": 1216,
+    "height": 18,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "* Incomplete month. January 2017 starts on the 5th. August 2018 has very few orders after the 21st. Sales are product prices of delivered orders, without freight. They are not profit. Fixed period = always February-July 2018 compared with February-July 2017. This card ignores the Year filter and clicks on a month. The monthly chart starts in January 2017.",
+                    "value": "Sales are product prices of delivered orders, without freight. They are not profit. Sales growth and the May-Jul comparison use fixed months and ignore the Year filter. January 2017 starts on the 5th. August 2018 has very few orders after the 21st.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#555555"
+                      "fontSize": "8pt",
+                      "color": "#526070"
                     }
                   }
                 ]
