@@ -4,6 +4,8 @@
 
 An end-to-end data analysis of 96,478 delivered orders from Olist, a Brazilian e-commerce company (2016 to 2018). It covers data cleaning, a SQL database, analysis, a Power BI dashboard and business recommendations.
 
+**Author:** Klent Paraiso · [LinkedIn](https://www.linkedin.com/in/klentparaiso)
+
 **[Read the full case study](docs/case_study.md)** · [Dashboard](#dashboard) · [Key findings](#key-findings) · [Recommendations](#recommendations) · [Run the project](#run-the-project)
 
 > **Short answer:** Start with deliveries to Rio de Janeiro and the Northeast in busy or disrupted months. In the three worst months, 31% of Rio de Janeiro's orders arrived late, compared with 8% in São Paulo.
