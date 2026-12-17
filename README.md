@@ -12,7 +12,7 @@ An end-to-end data analysis of 96,478 delivered orders from Olist, a Brazilian e
 
 ## Business objectives
 
-1. Measure sales growth fairly, using only complete months.
+1. Measure sales growth fairly, using only complete months: February–July 2018 vs 2017 for yearly growth, and May–July vs February–April 2018 for the latest three months.
 2. Find out when, where and at which stage orders are late.
 3. Measure how late delivery is linked to review scores.
 4. Find out how many customers return, and which ones bring in the most sales.
@@ -48,7 +48,7 @@ An end-to-end data analysis of 96,478 delivered orders from Olist, a Brazilian e
 | 1 | Late orders have much lower review scores | Average score 2.27 when late, 4.29 when on time |
 | 2 | Late orders are concentrated in a few months | Three months had 22% of orders but 48% of late orders |
 | 3 | Most of the delay happens with the carrier | 27.9 days with the carrier for late orders, 8.0 days for on-time orders |
-| 4 | Growth stalled in 2018 | +134% in a year, but -1.9% in the last three complete months compared with the three before |
+| 4 | Growth stalled in 2018 | Sales grew 134.4% in February–July 2018 vs 2017, but May–July 2018 was 1.9% below February–April 2018 |
 | 5 | Few customers return | 3.0% had two or more delivered orders |
 | 6 | Sales depend on few sellers | The top 10% of sellers brought in 67% of sales |
 
@@ -63,7 +63,7 @@ Sales are the product prices of delivered orders, without freight. They are not 
 | 3 | Warn customers about delays | Low scores among late orders: from 62% to 55% or less, in a controlled test |
 | 4 | Test a follow-up offer for high-value customers with one order | Return rate within 180 days: from 2.0% to 2.7% |
 | 5 | Help sellers who often ship late | Missed shipping deadlines: from 9.1% to 5% or less |
-| 6 | Report three-month growth next to yearly growth | Both figures in every monthly report |
+| 6 | Report the latest three months next to yearly growth | Both figures in every monthly report. Latest: -1.9% (May–July vs February–April 2018) and +134.4% (February–July 2018 vs 2017) |
 
 These are proposals based on historical data. None of them has been implemented.
 
