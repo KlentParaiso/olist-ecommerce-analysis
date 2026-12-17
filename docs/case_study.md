@@ -20,7 +20,7 @@ This matters because late orders have an average review score of 2.27 out of 5, 
 
 Two other findings affect future sales:
 
-- **Growth stalled in 2018.** Sales from February to July were 134% higher than a year before, but the last three complete months were 1.9% lower than the three months before them.
+- **Sales growth slowed in mid-2018.** Sales grew 134.4% in February–July 2018 vs 2017, but May–July 2018 was 1.9% below February–April 2018.
 - **Only 3.0% of customers had a second delivered order.** Sales depend almost completely on finding new customers.
 
 I recommend six actions, each with a baseline and a way to measure the result (section 9). None of them has been implemented or tested.
@@ -134,7 +134,7 @@ High order volume is not a full explanation. January 2018 had more orders than F
 
 **Business meaning:** Rio de Janeiro mainly needs protection in difficult months. The Northeast needs a permanent improvement as well.
 
-### Finding 3. Most of the delay happens after the seller ships the order
+### Finding 3. Late orders spend longer in the carrier stage
 
 ![Average days in each delivery stage](../outputs/charts/10_delivery_stages.png)
 
@@ -144,7 +144,7 @@ Sellers still matter. When they missed the deadline, 20.9% of orders were late, 
 
 **Business meaning:** Stricter rules for sellers would not solve most delays. Carrier performance and the promised dates should come first.
 
-### Finding 4. Growth stalled in 2018
+### Finding 4. Sales growth slowed in mid-2018
 
 ![Monthly sales, orders and average order value](../outputs/charts/01_monthly_sales.png)
 
@@ -218,7 +218,7 @@ These are proposals based on historical data. The targets are my suggestions. Wh
 
 ## 11. Conclusion
 
-Olist's averages looked healthy: 93% of orders arrived on time, and yearly sales more than doubled. The detail shows a different picture. Service failed at certain times in certain places, growth had already stalled, and few customers came back.
+Olist's averages looked healthy: 93% of orders arrived on time, and yearly sales more than doubled. The detail shows a different picture. Service failed at certain times in certain places, growth had already slowed, and few customers came back.
 
 The first step is to find out what went wrong with deliveries in February and March 2018, especially in Rio de Janeiro. It affects a clearly defined group of customers, it has a measurable baseline, and normal months show that better performance is possible.
 

@@ -7,13 +7,13 @@
 ## 1. Executive summary
 
 - **Delivery is the clearest opportunity.** Late orders are only 6.8% of deliveries but 32.5% of low review scores. Almost half of them were bought in three months.
-- **Sales growth has levelled off.** From February to July, sales were 134% higher in 2018 than in 2017. But sales from May to July 2018 were 1.9% lower than in the three months before.
+- **Sales growth slowed in mid-2018.** Sales grew 134.4% in February–July 2018 vs 2017, but May–July 2018 was 1.9% below February–April 2018.
 - **Few customers return.** Only 3.0% have two or more delivered orders, so sales depend mostly on first-time customers.
 
 | Priority | Insight | Scale | Evidence |
 |---|---|---|---|
 | 1. High | Late orders are strongly linked to low review scores | 6,534 late orders | Strong |
-| 2. High | Sales growth has levelled off | All sales | Strong |
+| 2. High | Sales growth slowed in mid-2018 | All sales | Strong |
 | 3. High | Late orders peak in a few months | 48% of late orders | Strong; cause unknown |
 | 4. Medium | Few customers buy again | 97% bought once | Strong; reasons unknown |
 | 5. Medium | Delays are concentrated in the Northeast and Rio de Janeiro | 40% of late orders | Strong |
@@ -76,11 +76,11 @@ Leaving out August 2018 hardly changes the other main results. For example, the 
 
 **Limitations:** This is a strong link, not proof of cause. The data does not show complaints, damaged items or messages sent to customers.
 
-### Insight 2: Sales growth has levelled off
+### Insight 2: Sales growth slowed in mid-2018
 
 **Priority: High**
 
-**Key finding:** Sales more than doubled in a year, but growth slowed to almost zero during 2018.
+**Key finding:** Sales grew 134.4% in February–July 2018 vs 2017, but May–July 2018 was 1.9% below February–April 2018.
 
 **Supporting evidence** (*SQL: `6_2`, `6_3`*)
 

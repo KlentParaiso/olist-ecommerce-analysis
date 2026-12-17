@@ -141,6 +141,13 @@ Each script checks its results and stops if something is wrong.
 
 ## Data source and license
 
-[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), published by Olist on Kaggle under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The data was cleaned and summarized for this project. The result tables, charts and dashboard screenshots are shared under the same license, for non-commercial use only.
+**Data:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), published by Olist on Kaggle under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The data was cleaned and summarized for this project.
+
+| Part of this repository | License |
+|---|---|
+| Original code: Python scripts (`src/`), SQL files (`sql/`), the Power BI project, DAX measures and theme (`powerbi/`), and `requirements.txt` | [MIT](LICENSE) |
+| The Olist dataset and materials made from it: result tables and charts (`outputs/`), dashboard screenshots, and the reports in `docs/` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), non-commercial use only |
+
+The MIT license does not apply to the data or to the results made from it.
 
 This is an independent portfolio project. Olist did not request or review it.

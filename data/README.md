@@ -38,4 +38,6 @@ The license allows sharing and changes if you credit the source, do not use the 
 
 **Changes made in this project:** the data was cleaned, summarized and turned into tables and charts. The [data cleaning report](../docs/data_cleaning.md) lists every change.
 
+**Code license:** the project's code is under the [MIT license](../LICENSE). It does not change the license of the data or of the results made from it.
+
 **Privacy:** Olist published this as real commercial data that has been anonymized. This project does not try to identify any person or company.
