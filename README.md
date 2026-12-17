@@ -8,6 +8,12 @@ An end-to-end data analysis of 96,478 delivered orders from Olist, a Brazilian e
 
 **[Read the full case study](docs/case_study.md)** · [Dashboard](#dashboard) · [Key findings](#key-findings) · [Recommendations](#recommendations) · [Run the project](#run-the-project)
 
+| Merchandise sales | Delivered orders | On-time delivery | Repeat customer rate |
+|:---:|:---:|:---:|:---:|
+| **R$13.22M** | **96,478** | **93.2%** | **3.0%** |
+
+Delivered orders bought from September 2016 to August 2018. Sales are product prices without freight, not profit.
+
 > **Short answer:** Start with deliveries to Rio de Janeiro and the Northeast in busy or disrupted months. In the three worst months, 31% of Rio de Janeiro's orders arrived late, compared with 8% in São Paulo.
 
 ## Business objectives
@@ -47,8 +53,8 @@ An end-to-end data analysis of 96,478 delivered orders from Olist, a Brazilian e
 |---|---|---|
 | 1 | Late orders have much lower review scores | Average score 2.27 when late, 4.29 when on time |
 | 2 | Late orders are concentrated in a few months | Three months had 22% of orders but 48% of late orders |
-| 3 | Most of the delay happens with the carrier | 27.9 days with the carrier for late orders, 8.0 days for on-time orders |
-| 4 | Growth stalled in 2018 | Sales grew 134.4% in February–July 2018 vs 2017, but May–July 2018 was 1.9% below February–April 2018 |
+| 3 | Late orders spend longer in the carrier stage | 27.9 days with the carrier for late orders, 8.0 days for on-time orders |
+| 4 | Sales growth slowed in mid-2018 | Sales grew 134.4% in February–July 2018 vs 2017, but May–July 2018 was 1.9% below February–April 2018 |
 | 5 | Few customers return | 3.0% had two or more delivered orders |
 | 6 | Sales depend on few sellers | The top 10% of sellers brought in 67% of sales |
 
