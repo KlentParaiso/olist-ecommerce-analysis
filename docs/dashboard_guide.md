@@ -26,7 +26,7 @@ This guide has two parts:
 ### Open it
 
 1. Double-click `powerbi/olist_dashboard.pbip`. It was tested with Power BI Desktop 2.160. An older version may not open it.
-2. After a download from GitHub, the cards show `--`, because the data is not included. Create the CSV files first (see the [setup steps](../README.md#run-the-project)).
+2. After a download from GitHub, the cards show `--`, because the data is not included. Create the CSV files first (see the [setup steps](../data/README.md#2-install-and-run-the-scripts)).
 3. Set the data folder and refresh, as shown below. After you save, the numbers appear immediately the next time.
 
 ### Set the data folder

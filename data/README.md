@@ -20,7 +20,37 @@ olist_sellers_dataset.csv
 product_category_name_translation.csv
 ```
 
-## 2. Folders
+## 2. Install and run the scripts
+
+You need [Python](https://www.python.org/downloads/) (tested with 3.12) and, for the dashboard, [Power BI Desktop](https://www.microsoft.com/en-us/power-platform/products/power-bi/desktop) on Windows (tested with version 2.160).
+
+**1. Get the data.** Download this repository, then put the nine Kaggle files in `data/raw/`, as described in section 1.
+
+**2. Install the packages.** Run these commands in the project folder:
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+If PowerShell blocks the second line, use Command Prompt instead. On Mac or Linux, use `source .venv/bin/activate`.
+
+**3. Run the scripts in this order:**
+
+```
+python src/clean_data.py
+python src/build_database.py
+python src/eda.py
+python src/case_study.py
+python src/export_powerbi.py
+```
+
+Each script checks its results and stops if something is wrong.
+
+**4. Open the dashboard.** Open `powerbi/olist_dashboard.pbip`, set **DataFolder** to the full path of your `data/powerbi` folder, and refresh. The [dashboard guide](../docs/dashboard_guide.md#use-the-finished-project) shows each step. Total merchandise sales should be R$13,221,498.
+
+## 3. Folders
 
 | Folder | Content | Created by |
 |---|---|---|
@@ -28,7 +58,7 @@ product_category_name_translation.csv
 | `processed/` | 11 cleaned tables | `src/clean_data.py` |
 | `powerbi/` | 9 tables for the dashboard | `src/export_powerbi.py` |
 
-## 3. License and attribution
+## 4. License and attribution
 
 - **Dataset:** Brazilian E-Commerce Public Dataset by Olist, version 2
 - **Source:** published by Olist on Kaggle
