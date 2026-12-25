@@ -1,44 +1,44 @@
 {
   "name": "Olist Report",
   "dataColors": [
-    "#12436D",
-    "#C9CED4",
+    "#2F2C28",
+    "#CFCAC3",
     "#B3261E",
-    "#1B2430",
-    "#59636F",
-    "#8FB3CF",
-    "#D9DEE4",
-    "#4F93C0"
+    "#24211E",
+    "#625C55",
+    "#9A9081",
+    "#DEDAD4",
+    "#97691C"
   ],
   "background": "#FFFFFF",
-  "foreground": "#1B2430",
-  "tableAccent": "#D9DEE4",
-  "good": "#12436D",
-  "neutral": "#C9CED4",
+  "foreground": "#24211E",
+  "tableAccent": "#DEDAD4",
+  "good": "#2F2C28",
+  "neutral": "#CFCAC3",
   "bad": "#B3261E",
-  "maximum": "#12436D",
-  "center": "#4F93C0",
-  "minimum": "#DCE7EF",
+  "maximum": "#2F2C28",
+  "center": "#97691C",
+  "minimum": "#EDE8DF",
   "textClasses": {
     "callout": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 20,
-      "color": "#1B2430"
+      "color": "#24211E"
     },
     "title": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 11,
-      "color": "#1B2430"
+      "color": "#24211E"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 9,
-      "color": "#1B2430"
+      "color": "#24211E"
     },
     "label": {
       "fontFace": "Segoe UI",
       "fontSize": 9,
-      "color": "#59636F"
+      "color": "#625C55"
     }
   },
   "visualStyles": {
@@ -67,7 +67,7 @@
             "fontSize": 11,
             "fontColor": {
               "solid": {
-                "color": "#1B2430"
+                "color": "#24211E"
               }
             },
             "alignment": "left",
@@ -80,7 +80,7 @@
             "fontSize": 9,
             "fontColor": {
               "solid": {
-                "color": "#59636F"
+                "color": "#625C55"
               }
             },
             "titleWrap": true
@@ -101,7 +101,7 @@
             "fontSize": 9,
             "labelColor": {
               "solid": {
-                "color": "#59636F"
+                "color": "#625C55"
               }
             }
           }
@@ -112,14 +112,14 @@
             "gridlineShow": true,
             "gridlineColor": {
               "solid": {
-                "color": "#E8ECF0"
+                "color": "#EBE8E3"
               }
             },
             "gridlineStyle": "solid",
             "fontSize": 9,
             "labelColor": {
               "solid": {
-                "color": "#59636F"
+                "color": "#625C55"
               }
             }
           }
@@ -129,7 +129,7 @@
             "fontSize": 9,
             "color": {
               "solid": {
-                "color": "#1B2430"
+                "color": "#24211E"
               }
             }
           }
@@ -141,7 +141,7 @@
             "fontSize": 9,
             "labelColor": {
               "solid": {
-                "color": "#59636F"
+                "color": "#625C55"
               }
             }
           }
@@ -164,7 +164,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F3F5F7"
+                "color": "#F5F3F0"
               }
             },
             "transparency": 0
@@ -315,13 +315,13 @@
             "gridHorizontal": true,
             "gridHorizontalColor": {
               "solid": {
-                "color": "#E8ECF0"
+                "color": "#EBE8E3"
               }
             },
             "rowPadding": 3,
             "outlineColor": {
               "solid": {
-                "color": "#D9DEE4"
+                "color": "#DEDAD4"
               }
             }
           }
@@ -332,12 +332,12 @@
             "fontSize": 9,
             "fontColor": {
               "solid": {
-                "color": "#1B2430"
+                "color": "#24211E"
               }
             },
             "backColor": {
               "solid": {
-                "color": "#F3F5F7"
+                "color": "#F5F3F0"
               }
             },
             "wordWrap": true
@@ -348,12 +348,12 @@
             "fontSize": 9,
             "fontColorPrimary": {
               "solid": {
-                "color": "#1B2430"
+                "color": "#24211E"
               }
             },
             "fontColorSecondary": {
               "solid": {
-                "color": "#1B2430"
+                "color": "#24211E"
               }
             },
             "backColorPrimary": {
