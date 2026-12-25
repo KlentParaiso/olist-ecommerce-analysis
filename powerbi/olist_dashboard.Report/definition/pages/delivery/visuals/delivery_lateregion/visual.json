@@ -136,7 +136,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#B3261E'"
+                              "Value": "'#C1560B'"
                             }
                           }
                         },
@@ -163,7 +163,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#2F2C28'"
+                              "Value": "'#1D523C'"
                             }
                           }
                         }
@@ -598,7 +598,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% of orders late, by customer region. Red = 10% or more.'"
+                  "Value": "'% of orders late, by customer region. Orange = 10% or more.'"
                 }
               }
             },

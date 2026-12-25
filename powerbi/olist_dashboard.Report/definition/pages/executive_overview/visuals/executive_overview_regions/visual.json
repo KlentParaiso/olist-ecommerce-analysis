@@ -286,7 +286,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#B3261E'"
+                              "Value": "'#C1560B'"
                             }
                           }
                         }
@@ -339,7 +339,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#B3261E'"
+                              "Value": "'#C1560B'"
                             }
                           }
                         }
@@ -945,7 +945,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales and service by customer region. Red = 10% or more of orders late, or a review score below 4.00.'"
+                  "Value": "'Sales and service by customer region. Orange = 10% or more of orders late, or a review score below 4.00.'"
                 }
               }
             },

@@ -266,14 +266,14 @@ The theme sets the white page, the Segoe UI font, the title and table styles, an
 |---|---|---|
 | Near-black | `#24211E` | Titles and numbers |
 | Warm gray | `#625C55` | Labels, subtitles and notes |
-| Charcoal | `#2F2C28` | Main bars, the active page and the Clear filters link |
-| Gray-brown | `#9A9081` | Months that are not part of the comparison |
-| Red | `#B3261E` | Weak results only: late deliveries, low scores and missed limits |
+| Deep green | `#1D523C` | Main bars, the active page and the Clear filters link |
+| Light green | `#8FAE9C` | Months that are not part of the comparison |
+| Orange | `#C1560B` | Weak results only: late deliveries, low scores and missed limits |
 | Gray | `#CFCAC3` | Second bar, 3-star reviews and incomplete months |
 | Light gray | `#F5F3F0` | Filter boxes |
 | Line gray | `#DEDAD4` | Thin lines between sections |
 
-**The red rules are the same on every page:** 10% or more of orders late, a review score below 4.00, or 20% or more of orders shipped after the limit.
+**The orange rules are the same on every page:** 10% or more of orders late, a review score below 4.00, or 20% or more of orders shipped after the limit.
 
 **How to set an exact position:** select a visual, then open **Format > General > Properties**. Type **Width** and **Height** under Size, and **Horizontal** and **Vertical** under Position. In this guide, X = Horizontal and Y = Vertical.
 
@@ -305,9 +305,9 @@ Settings:
 
 - **A:** Segoe UI Semibold, 9.5 pt, `#24211E`. **E:** the same font, 15 pt.
 - **B:**
-  - **Insert > Buttons > Blank**. Text 9.5 pt, `#625C55`. The active page: Segoe UI Semibold, `#2F2C28`.
+  - **Insert > Buttons > Blank**. Text 9.5 pt, `#625C55`. The active page: Segoe UI Semibold, `#1D523C`.
   - Turn on **Action**. Type: **Page navigation**. Destination: the page with the same name.
-- **C:** fill `#2F2C28`.
+- **C:** fill `#1D523C`.
 - **F and M:** value font Segoe UI, 9 pt, `#625C55`, left. Label, background and border: off.
 - **G, H, I:**
   - Slicer settings > Style: **Dropdown**.
@@ -315,7 +315,7 @@ Settings:
   - Values: 9 pt, `#24211E`, background `#F5F3F0`.
 - **J:**
   - **Insert > Buttons > Clear all slicers**.
-  - Button text: `Clear filters`, Segoe UI Semibold, 9.5 pt, `#2F2C28`, right. Icon, border and fill: off.
+  - Button text: `Clear filters`, Segoe UI Semibold, 9.5 pt, `#1D523C`, right. Icon, border and fill: off.
 - **D, K, N:** **Insert > Shapes > Rectangle**. Fill `#DEDAD4`, border off. The line above the KPIs is `#24211E`.
 - **L:**
   - Use the **Card** visual that can hold several fields. Some versions call it **Card (new)**.
@@ -374,8 +374,8 @@ The titles change with the three filters. If there are too few orders to compare
 
 **Regions**
 - Columns: `region` (Customer region), `Total Sales` (Sales), `Region Share of Sales` (Share of sales), `Total Orders` (Orders), `Average Order Value` (Average order), `Late Delivery Rate` (Late rate), `Average Review Score` (Review score).
-- Title: `Takeaway Top Region`. Subtitle: `Sales and service by customer region. Red = 10% or more of orders late, or a review score below 4.00.`
-- Late rate: font colour rule, red at 0.1 or more. Review score: font colour rule, red below 3.995. This is the same as below 4.00 after rounding.
+- Title: `Takeaway Top Region`. Subtitle: `Sales and service by customer region. Orange = 10% or more of orders late, or a review score below 4.00.`
+- Late rate: font colour rule, orange at 0.1 or more. Review score: font colour rule, orange below 3.995. This is the same as below 4.00 after rounding.
 - Totals: on, label `All regions`. Sort by Sales, descending.
 - Column widths: 180, 125, 110, 95, 115, 90, 100. Align the number columns to the right, and apply it to the header too.
 
@@ -421,12 +421,12 @@ The titles change with the three filters. If there are too few orders to compare
 **Customer segments**
 - Y-axis: `dim_customer[rfm_segment]`, maximum width 48%. X-axis: `Segment Share of Customers` (rename to `Share of customers`) and `Segment Share of Sales` (rename to `Share of sales`).
 - Title: `Takeaway Segments`. Subtitle: `% of customers and % of sales by customer segment`.
-- Colours: customers `#CFCAC3`, sales `#2F2C28`. Data labels: on, 8 pt, 1 decimal. X-axis: off. Legend: top. Sort by `rfm_segment`, ascending.
+- Colours: customers `#CFCAC3`, sales `#1D523C`. Data labels: on, 8 pt, 1 decimal. X-axis: off. Legend: top. Sort by `rfm_segment`, ascending.
 
 **Review scores**
 - X-axis: `fact_orders[review_score]`, type **Categorical**. Y-axis: `Score Share of Reviews`, axis off. Tooltips: `Reviewed Orders`.
 - Title: `Takeaway Scores`. Subtitle: `% of reviewed orders, by stars`. Data labels: on, 1 decimal.
-- Colour rule on `Average Review Score`: below 2.5 red, below 3.5 gray, 3.5 or more charcoal.
+- Colour rule on `Average Review Score`: below 2.5 orange, below 3.5 gray, 3.5 or more deep green.
 - Filter on this visual: `Reviewed Orders` is greater than or equal to 1. Sort by `review_score`, ascending.
 
 **Seller groups**
@@ -435,9 +435,9 @@ The titles change with the three filters. If there are too few orders to compare
 
 **Categories**
 - Columns: `category` (Product category), `Total Sales` (Sales), `Category Share of Sales` (Share of sales), `Total Orders` (Orders), `Category Review Score` (Review score).
-- Title: `Takeaway Low Categories`. Subtitle: `Red = review score below 4.00. Scores need at least 100 reviewed orders.`
+- Title: `Takeaway Low Categories`. Subtitle: `Orange = review score below 4.00. Scores need at least 100 reviewed orders.`
 - Filter on this visual: `Total Orders` is greater than or equal to 1.
-- Review score: font colour rule, red below 3.995.
+- Review score: font colour rule, orange below 3.995.
 - Totals: off. An order with two categories is in two rows, so the rows do not add up to the order total.
 - Column widths: 238, 120, 115, 85, 105. Align the number columns to the right. Sort by Sales, descending.
 
@@ -483,29 +483,29 @@ These are our own RFM rules (recency, frequency and monetary value) for this pro
 
 **Late rate by month**
 - X-axis: `dim_date[month_label]`, 7.3 pt. Column y-axis: `Late Delivery Rate` (rename to `Late rate`). Line y-axis: `Late Rate, All Months Shown` (rename to `All months shown`). Tooltips: `Late Orders`, `Measured Deliveries`.
-- Title: `Takeaway Peak Months`. Subtitle: `% of orders late, by month of purchase. Red = 10% or more. Dashed line = overall rate. * = incomplete month.`
+- Title: `Takeaway Peak Months`. Subtitle: `% of orders late, by month of purchase. Orange = 10% or more. Dashed line = overall rate. * = incomplete month.`
 - Filter on this visual: `is_trend_period` is 1. Sort by `month_label`, ascending.
-- Column colour rule on `Late Delivery Rate`: 0.1 or more red, below 0.1 charcoal.
+- Column colour rule on `Late Delivery Rate`: 0.1 or more orange, below 0.1 deep green.
 - Line: `#625C55`, dashed, width 1, no markers.
 - Data labels: on for the columns, 8 pt, 1 decimal. Off for the line. Y-axis: minimum 0, then off. Secondary y-axis and legend: off.
 
 **Late rate by region**
 - Y-axis: `dim_location[region]`. X-axis: `Late Delivery Rate`, axis off. Tooltips: `Measured Deliveries`, `Average Delivery Days`.
-- Title: `Takeaway Late Region`. Subtitle: `% of orders late, by customer region. Red = 10% or more.`
+- Title: `Takeaway Late Region`. Subtitle: `% of orders late, by customer region. Orange = 10% or more.`
 - Colour rule: the same as the monthly chart. Data labels: on, 1 decimal. Sort by late rate, descending.
 
 **Seller table**
 - Columns: `seller_label` (Seller), `seller_state_code` (State), `Seller Measured Orders` (Orders), `Seller Late Rate` (Late rate), `Missed Shipping Limit Rate` (Shipped after limit), `Seller Review Score` (Review score).
-- Title: `Takeaway Late Sellers`. Subtitle: `Sellers with 50 or more orders. Red = 20% or more shipped after the limit, or a review score below 4.00.`
+- Title: `Takeaway Late Sellers`. Subtitle: `Sellers with 50 or more orders. Orange = 20% or more shipped after the limit, or a review score below 4.00.`
 - Filter on this visual: `Seller Measured Orders` is greater than or equal to 50. Small sellers can have extreme rates by chance.
-- Shipped after limit: font colour rule, red at 0.2 or more. Review score: font colour rule, red below 3.995.
+- Shipped after limit: font colour rule, orange at 0.2 or more. Review score: font colour rule, orange below 3.995.
 - Column widths: 230, 80, 110, 110, 150, 125. Align the number columns to the right.
 - Totals: off. Sort by Late rate, descending.
 
 **Score by delivery timing**
 - Y-axis: `fact_orders[delivery_timing]`. X-axis: `Average Review Score`. Tooltips: `Reviewed Orders`.
-- Title: `Takeaway Timing`. Subtitle: `Average review score by days early or late. Red = late.`
-- Colour rule on `Late Delivery Rate`: 0.5 or more red, below 0.5 charcoal. Every group is either all late or all on time.
+- Title: `Takeaway Timing`. Subtitle: `Average review score by days early or late. Orange = late.`
+- Colour rule on `Late Delivery Rate`: 0.5 or more orange, below 0.5 deep green. Every group is either all late or all on time.
 - Filter on this visual: `Measured Deliveries` is greater than or equal to 1.
 - X-axis: set the minimum to 0, then turn the axis off. Data labels: on, 2 decimals. Sort by `delivery_timing`, ascending.
 

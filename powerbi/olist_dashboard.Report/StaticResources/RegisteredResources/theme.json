@@ -1,24 +1,24 @@
 {
   "name": "Olist Report",
   "dataColors": [
-    "#2F2C28",
+    "#1D523C",
     "#CFCAC3",
-    "#B3261E",
+    "#C1560B",
     "#24211E",
     "#625C55",
-    "#9A9081",
+    "#8FAE9C",
     "#DEDAD4",
-    "#97691C"
+    "#7FA08D"
   ],
   "background": "#FFFFFF",
   "foreground": "#24211E",
   "tableAccent": "#DEDAD4",
-  "good": "#2F2C28",
+  "good": "#1D523C",
   "neutral": "#CFCAC3",
-  "bad": "#B3261E",
-  "maximum": "#2F2C28",
-  "center": "#97691C",
-  "minimum": "#EDE8DF",
+  "bad": "#C1560B",
+  "maximum": "#1D523C",
+  "center": "#7FA08D",
+  "minimum": "#E3ECE6",
   "textClasses": {
     "callout": {
       "fontFace": "Segoe UI Semibold",

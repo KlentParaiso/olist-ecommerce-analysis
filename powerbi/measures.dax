@@ -272,15 +272,15 @@ MEASURE '_Measures'[Data Period] =
                 & " to " & FORMAT ( LastDay, "d mmm yyyy", "en-US" )
         )
 
-// Charcoal for the six months compared in the chart title, gray-brown for
+// Deep green for the six months compared in the chart title, light green for
 // other complete months, gray for incomplete months.
 MEASURE '_Measures'[Month Colour] =
     SWITCH (
         TRUE (),
         MAX ( dim_date[is_complete_month] ) = 0, "#CFCAC3",
         MAX ( dim_date[year] ) = 2018
-            && MAX ( dim_date[month_number] ) IN { 2, 3, 4, 5, 6, 7 }, "#2F2C28",
-        "#9A9081"
+            && MAX ( dim_date[month_number] ) IN { 2, 3, 4, 5, 6, 7 }, "#1D523C",
+        "#8FAE9C"
     )
 
 // ---------------------------------------------------------------------

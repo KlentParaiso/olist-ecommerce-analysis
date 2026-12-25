@@ -256,7 +256,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#B3261E'"
+                              "Value": "'#C1560B'"
                             }
                           }
                         }
@@ -764,7 +764,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Red = review score below 4.00. Scores need at least 100 reviewed orders.'"
+                  "Value": "'Orange = review score below 4.00. Scores need at least 100 reviewed orders.'"
                 }
               }
             },

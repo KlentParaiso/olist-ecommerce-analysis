@@ -121,7 +121,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#B3261E'"
+                              "Value": "'#C1560B'"
                             }
                           }
                         },
@@ -148,7 +148,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#2F2C28'"
+                              "Value": "'#1D523C'"
                             }
                           }
                         }
@@ -583,7 +583,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average review score by days early or late. Red = late.'"
+                  "Value": "'Average review score by days early or late. Orange = late.'"
                 }
               }
             },

@@ -271,7 +271,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#B3261E'"
+                              "Value": "'#C1560B'"
                             }
                           }
                         }
@@ -324,7 +324,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#B3261E'"
+                              "Value": "'#C1560B'"
                             }
                           }
                         }
@@ -846,7 +846,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sellers with 50 or more orders. Red = 20% or more shipped after the limit, or a review score below 4.00.'"
+                  "Value": "'Sellers with 50 or more orders. Orange = 20% or more shipped after the limit, or a review score below 4.00.'"
                 }
               }
             },
