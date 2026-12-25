@@ -492,7 +492,7 @@ MEASURE '_Measures'[Takeaway Low Categories] =
     RETURN
         IF (
             COUNTROWS ( Categories ) > 0,
-            LowScores & " of " & COUNTROWS ( Categories ) & " categories score below 4.00",
+            LowScores & " of " & COUNTROWS ( Categories ) & " categories with 100+ reviews score below 4.00",
             "No category has 100 or more reviewed orders"
         )
 
@@ -512,7 +512,7 @@ MEASURE '_Measures'[Takeaway Late Sellers] =
     RETURN
         IF (
             COUNTROWS ( Sellers ) > 0,
-            LateSellers & " of " & COUNTROWS ( Sellers ) & " sellers have 10% or more of their orders late",
+            LateSellers & " of " & COUNTROWS ( Sellers ) & " sellers with 50+ orders deliver 10% or more late",
             "No seller has 50 or more orders here"
         )
 

@@ -295,8 +295,8 @@ Build these once on page 1. Every page uses the same left and right margins: X =
 | H | Slicer | 834 | 50 | 134 | 50 | `dim_location[region]` |
 | I | Slicer | 980 | 50 | 172 | 50 | `dim_location[state_name]` |
 | J | Button | 1172 | 74 | 76 | 24 | Clear filters |
-| K | 2 rectangles | 32 | 112 and 196 | 1216 | 1 | Lines above and below the KPIs |
-| L | Card | 20 | 113 | 1240 | 62 | 5 KPIs of the page |
+| K | 2 rectangles | 32 | 107 and 199 | 1216 | 1 | Lines above and below the KPIs |
+| L | Card | 20 | 116 | 1240 | 62 | 5 KPIs of the page |
 | M | Card | 20 | 168 | 1240 | 26 | The 5 Context measures, one under each KPI |
 | N | Rectangle | 32 | 680 | 1216 | 1 | Line above the notes |
 | O | Text box | 32 | 685 | 1216 | 32 | Notes of the page, in two lines |
@@ -323,6 +323,7 @@ Settings:
   - Values: Segoe UI Semibold, 20 pt, `#1B2430`, left. **Display units: None**, so you see 96,478 and not 96K.
   - Label: above the value, 9 pt, `#59636F`, left.
   - Card background and border: off.
+  - L must be in front of M, or M covers the bottom of the numbers: **Format > Bring forward**.
 - **O:** Segoe UI, 8 pt, `#59636F`.
 
 In Power BI Desktop, hold **Ctrl** when you click a page tab or Clear filters.
@@ -611,8 +612,11 @@ The data model was tested in Power BI Desktop 2.160. In December 2026 the pages 
 | Open the project and load the data | All three pages open without errors |
 | 23 KPIs against SQL (step 15) | All match |
 | Chart titles and the lines under the KPIs against Python | 324 sentences compared with 12 filter choices, all match. One choice had no orders at all. |
-| Year and Region filters | Chosen on page 3 on screen. Page 1 used the same filters, and its cards match step 15. |
-| Layout | No overlapping charts and no cut text on the three pages with no filters |
+| Year, Region and State filters | Clicked on the page. The other pages use the same choice. With 2017 and Northeast, the cards on page 1 match step 15. |
+| Page tabs and Clear filters (Ctrl + click) | All three tabs open the right page. Clear filters sets everything back to "All". |
+| Click a region bar on page 3 | The cards change. A second click undoes it. |
+| A choice with no orders (Acre, 2016) | No chart title is empty. Most titles say that there is nothing to compare, and two show 0.0% of sales. |
+| Layout | No cut text on the three pages with no filter, with Central-West and with Acre |
 
 **Before the redesign (version 2.160)**
 
@@ -630,7 +634,6 @@ The data model was tested in Power BI Desktop 2.160. In December 2026 the pages 
 The first test found one mistake, which is now fixed. "Late Rate, Limit Met" first counted blank values as zero, because `= 0` in DAX also matches blanks. The measure now uses `== 0`.
 
 **Not tested:**
-- Clicking the page tabs and Clear filters on the new pages. They use the same button type as before.
 - Saving the project as a PBIX file and opening it again
 - Changing **DataFolder** in the Edit parameters window. The test changed it in the project file.
 - Every chart and every small state. With a very small state, the seller table can be empty, because no seller has 50 orders there.
