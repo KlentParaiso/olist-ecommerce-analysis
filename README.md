@@ -93,7 +93,6 @@ The Power BI dashboard has three pages with shared filters for year, region and 
 | **Python** (pandas, matplotlib) | Data cleaning, validation and charts |
 | **SQL** (SQLite) | Star schema database, main analysis and checks |
 | **Power BI** (DAX) | Three-page dashboard with 62 measures |
-| **Claude Code** | AI assistance ([details](docs/ai_assistance.md)) |
 
 ## Documentation and reproduction
 
@@ -110,7 +109,6 @@ The Power BI dashboard has three pages with shared filters for year, region and 
 | [Data dictionary](docs/data_dictionary.md) | All columns explained |
 | [Data profiling](docs/data_profiling.md) | Quality of the original files |
 | [Data and setup](data/README.md) | Download, setup and run steps, and data license |
-| [AI assistance](docs/ai_assistance.md) | What AI did and how results were checked |
 
 <details>
 <summary><b>Repository structure</b></summary>
@@ -127,7 +125,7 @@ The Power BI dashboard has three pages with shared filters for year, region and 
 
 </details>
 
-## Limitations, licensing and AI assistance
+## Limitations and licensing
 
 ### Limitations
 
@@ -148,7 +146,3 @@ The Power BI dashboard has three pages with shared filters for year, region and 
 The MIT license does not apply to the data or to the results made from it.
 
 This is an independent portfolio project. Olist did not request or review it.
-
-### AI assistance
-
-This project was built with Claude Code, an AI coding tool by Anthropic, which did a large part of the technical work. I set the goals, business rules and limits on what can be claimed. [How AI was used](docs/ai_assistance.md) explains who did what and how the results were checked.

@@ -27,10 +27,9 @@ credentials*
 # Personal notes
 private/
 
-# Computer, editor and AI tool files
+# Computer and editor files
 .DS_Store
 Thumbs.db
 desktop.ini
 .vscode/
 .idea/
-.claude/

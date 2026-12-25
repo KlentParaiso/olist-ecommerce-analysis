@@ -8,7 +8,6 @@
 | **Period** | September 2016 to August 2018 |
 | **Tools** | SQL (SQLite), Python (pandas), Power BI |
 | **Scope** | Data cleaning, database design, analysis, dashboard and recommendations |
-| **AI assistance** | Built with Claude Code, an AI coding tool. See [how AI was used](ai_assistance.md). |
 
 ## 1. Executive summary
 
