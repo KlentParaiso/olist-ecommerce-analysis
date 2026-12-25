@@ -300,8 +300,15 @@ table _Measures
 		displayFolder: 7 Labels and colours
 		lineageTag: 7ab115a5-5c59-4a2e-aaba-04b3e6c9bb46
 
-	/// Teal for complete months, gray for incomplete months.
-	measure 'Month Colour' = IF ( MAX ( dim_date[is_complete_month] ) = 1, "#087F8C", "#CBD5E1" )
+	/// Navy for the six months compared in the chart title, light blue for other complete months, gray for incomplete months.
+	measure 'Month Colour' =
+			SWITCH (
+			    TRUE (),
+			    MAX ( dim_date[is_complete_month] ) = 0, "#C9CED4",
+			    MAX ( dim_date[year] ) = 2018
+			        && MAX ( dim_date[month_number] ) IN { 2, 3, 4, 5, 6, 7 }, "#12436D",
+			    "#8FB3CF"
+			)
 		displayFolder: 7 Labels and colours
 		lineageTag: c9898791-4b6f-47f9-9710-49ba5b9ab76a
 
@@ -339,28 +346,35 @@ table _Measures
 			RETURN
 			    IF (
 			        RecentOrders < 50 || PriorOrders < 50,
-			        "Too few orders to compare recent months.",
-			        "May-Jul 2018 was " & FORMAT ( ABS ( Change ), "0.0%", "en-US" )
-			            & IF ( Change < 0, " below", " above" ) & " Feb-Apr 2018."
-			    ) & " Gray with * = incomplete month."
+			        "Too few orders to compare recent months",
+			        "Sales in May-Jul 2018 were " & FORMAT ( ABS ( Change ), "0.0%", "en-US" )
+			            & IF ( Change < 0, " below", " above" ) & " Feb-Apr 2018"
+			    )
 		displayFolder: 8 Takeaways
 		lineageTag: 9fd98019-baf4-5b9e-bd79-657e537def4e
 
-	/// Region with the most sales for the current filters.
+	/// Region with the most sales and region with the highest late rate. Regions with fewer than 50 measured deliveries are ignored.
 	measure 'Takeaway Top Region' =
 			VAR Regions =
 			    FILTER (
-			        ADDCOLUMNS ( VALUES ( dim_location[region] ), "@Sales", [Total Sales] ),
-			        [@Sales] > 0
+			        ADDCOLUMNS (
+			            VALUES ( dim_location[region] ),
+			            "@Sales", [Total Sales],
+			            "@Rate", [Late Delivery Rate],
+			            "@Orders", [Measured Deliveries]
+			        ),
+			        [@Orders] >= 50
 			    )
-			VAR TopRegion = TOPN ( 1, Regions, [@Sales], DESC )
+			VAR TopSales = TOPN ( 1, Regions, [@Sales], DESC )
+			VAR TopLate = TOPN ( 1, Regions, [@Rate], DESC )
 			RETURN
 			    IF (
 			        COUNTROWS ( Regions ) > 1,
-			        MAXX ( TopRegion, dim_location[region] ) & " brought in "
-			            & FORMAT ( DIVIDE ( MAXX ( TopRegion, [@Sales] ), [Total Sales] ), "0.0%", "en-US" )
-			            & " of sales.",
-			        "Only one region in this selection."
+			        MAXX ( TopSales, dim_location[region] ) & " brings "
+			            & FORMAT ( DIVIDE ( MAXX ( TopSales, [@Sales] ), [Total Sales] ), "0.0%", "en-US" )
+			            & " of sales; " & MAXX ( TopLate, dim_location[region] ) & " has the highest late rate, "
+			            & FORMAT ( MAXX ( TopLate, [@Rate] ), "0.0%", "en-US" ),
+			        "Not enough regions with 50 or more orders to compare"
 			    )
 		displayFolder: 8 Takeaways
 		lineageTag: c4cd9f75-48b1-5793-a861-999d969a2dc3
@@ -377,14 +391,14 @@ table _Measures
 			RETURN
 			    IF (
 			        AllSales > 0,
-			        "The top 10 brought in " & FORMAT ( DIVIDE ( TopSales, AllSales ), "0.0%", "en-US" )
-			            & " of sales.",
-			        "No sales for these filters."
+			        "The top 10 categories bring " & FORMAT ( DIVIDE ( TopSales, AllSales ), "0.0%", "en-US" )
+			            & " of sales",
+			        "No sales for these filters"
 			    )
 		displayFolder: 8 Takeaways
 		lineageTag: 7399d99e-e32c-5e4a-8afd-c296c101274c
 
-	/// High-value customers with one order: share of customers and of sales.
+	/// Share of sales from high-value customers with one order.
 	measure 'Takeaway Segments' =
 			VAR HighValueOneOrder =
 			    TREATAS (
@@ -392,11 +406,9 @@ table _Measures
 			        dim_customer[rfm_segment]
 			    )
 			RETURN
-			    "High-value customers with one order: "
-			        & FORMAT ( CALCULATE ( [Segment Share of Customers], HighValueOneOrder ) + 0, "0.0%", "en-US" )
-			        & " of customers, "
+			    "High-value customers with one order bring "
 			        & FORMAT ( CALCULATE ( [Segment Share of Sales], HighValueOneOrder ) + 0, "0.0%", "en-US" )
-			        & " of sales."
+			        & " of sales"
 		displayFolder: 8 Takeaways
 		lineageTag: 35a510ce-0c68-544b-8bf0-c277109149e6
 
@@ -410,20 +422,20 @@ table _Measures
 			RETURN
 			    IF (
 			        ISBLANK ( [Reviewed Orders] ),
-			        "No reviewed orders for these filters.",
-			        FORMAT ( Good + 0, "0.0%", "en-US" ) & " gave 4 or 5 stars."
+			        "No reviewed orders",
+			        FORMAT ( Good + 0, "0.0%", "en-US" ) & " gave 4 or 5 stars"
 			    )
 		displayFolder: 8 Takeaways
 		lineageTag: 9450dfd9-af25-5b8c-b68b-d72192736706
 
 	/// Share of sales from the bottom half of sellers. The groups are fixed.
 	measure 'Takeaway Seller Groups' =
-			"The bottom half brought in "
+			"Bottom half: "
 			    & FORMAT (
 			        CALCULATE ( [Seller Group Share of Sales], dim_seller[seller_group] = "Bottom 50%" ) + 0,
 			        "0.0%",
 			        "en-US"
-			    ) & " of sales."
+			    ) & " of sales"
 		displayFolder: 8 Takeaways
 		lineageTag: 5594ddf6-b2a2-574a-9133-dec0ec558600
 
@@ -448,11 +460,11 @@ table _Measures
 			RETURN
 			    IF (
 			        AllLate >= 50,
-			        "Nov 2017, Feb 2018 and Mar 2018 had "
+			        "Nov 2017, Feb 2018 and Mar 2018: "
 			            & FORMAT ( DIVIDE ( PeakOrders, AllOrders ) + 0, "0.0%", "en-US" ) & " of orders and "
-			            & FORMAT ( DIVIDE ( PeakLate, AllLate ) + 0, "0.0%", "en-US" ) & " of late orders.",
-			        "Fewer than 50 late orders, so peaks are not compared."
-			    ) & " Red = 10% or more. Dashed line = all months shown."
+			            & FORMAT ( DIVIDE ( PeakLate, AllLate ) + 0, "0.0%", "en-US" ) & " of late orders",
+			        "Fewer than 50 late orders, so peaks are not compared"
+			    )
 		displayFolder: 8 Takeaways
 		lineageTag: b3b39ab8-0657-53a8-9c83-780237cd73f5
 
@@ -471,10 +483,9 @@ table _Measures
 			RETURN
 			    IF (
 			        COUNTROWS ( Regions ) > 1,
-			        MAXX ( TopRegion, dim_location[region] ) & ": "
-			            & FORMAT ( MAXX ( TopRegion, [@Rate] ), "0.0%", "en-US" ) & ". All regions: "
-			            & FORMAT ( [Late Delivery Rate], "0.0%", "en-US" ) & ".",
-			        "Not enough regions to compare."
+			        MAXX ( TopRegion, dim_location[region] ) & " has the highest late rate, "
+			            & FORMAT ( MAXX ( TopRegion, [@Rate] ), "0.0%", "en-US" ),
+			        "Not enough regions to compare"
 			    )
 		displayFolder: 8 Takeaways
 		lineageTag: d5c94a2e-c5d3-50b5-8905-da08a0ab7da5
@@ -494,12 +505,205 @@ table _Measures
 			RETURN
 			    IF (
 			        LateReviews < 50 || ISBLANK ( OnTimeScore ),
-			        "Too few reviews of late orders to compare.",
-			        "On time: " & FORMAT ( OnTimeScore, "0.00", "en-US" ) & ". Late: "
-			            & FORMAT ( LateScore, "0.00", "en-US" ) & ". This does not prove the cause."
+			        "Too few reviews of late orders to compare",
+			        "Late orders score " & FORMAT ( LateScore, "0.00", "en-US" ) & ", on-time orders "
+			            & FORMAT ( OnTimeScore, "0.00", "en-US" )
 			    )
 		displayFolder: 8 Takeaways
 		lineageTag: 3385aec0-8906-5a68-8468-e1ada74516aa
+
+	/// Categories with an average review score below 4.00. Only categories with 100 or more reviewed orders are counted.
+	measure 'Takeaway Low Categories' =
+			VAR Categories =
+			    CALCULATETABLE (
+			        FILTER (
+			            ADDCOLUMNS ( VALUES ( dim_product[category] ), "@Score", [Category Review Score] ),
+			            NOT ISBLANK ( [@Score] )
+			        ),
+			        REMOVEFILTERS ( dim_product )
+			    )
+			VAR LowScores = COUNTROWS ( FILTER ( Categories, ROUND ( [@Score], 2 ) < 4 ) ) + 0
+			RETURN
+			    IF (
+			        COUNTROWS ( Categories ) > 0,
+			        LowScores & " of " & COUNTROWS ( Categories ) & " categories score below 4.00",
+			        "No category has 100 or more reviewed orders"
+			    )
+		displayFolder: 8 Takeaways
+		lineageTag: 83d2a28d-c825-52e6-b60d-aaa10b8b3f7e
+
+	/// Sellers with 10% or more of their orders late. Only sellers with 50 or more orders are counted.
+	measure 'Takeaway Late Sellers' =
+			VAR Sellers =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( dim_seller[seller_id] ),
+			            "@Orders", [Seller Measured Orders],
+			            "@Rate", [Seller Late Rate]
+			        ),
+			        [@Orders] >= 50
+			    )
+			VAR LateSellers = COUNTROWS ( FILTER ( Sellers, [@Rate] >= 0.1 ) ) + 0
+			RETURN
+			    IF (
+			        COUNTROWS ( Sellers ) > 0,
+			        LateSellers & " of " & COUNTROWS ( Sellers ) & " sellers have 10% or more of their orders late",
+			        "No seller has 50 or more orders here"
+			    )
+		displayFolder: 8 Takeaways
+		lineageTag: 64f879ae-ff76-505e-9022-c4f2a53cc5ff
+
+	/// Average order value.
+	measure 'Context Sales' =
+			IF (
+			    ISBLANK ( [Total Orders] ),
+			    "No delivered orders",
+			    FORMAT ( [Average Order Value], """R$""#,##0.00", "en-US" ) & " per delivered order"
+			)
+		displayFolder: 9 Context
+		lineageTag: e49fd1f8-dce9-5f7a-8d5c-2f999add444c
+
+	/// Customers, and the share with two or more orders in all years.
+	measure 'Context Orders' =
+			FORMAT ( [Unique Customers] + 0, "#,##0", "en-US" ) & " customers, "
+			    & FORMAT ( [Repeat Customer Rate] + 0, "0.0%", "en-US" ) & " came back"
+		displayFolder: 9 Context
+		lineageTag: ca1ee23d-6177-5c2a-b24a-becfaa6dd490
+
+	/// The last three complete months against the three before. Needs 50 orders in both periods. Fixed period: it ignores the Year filter.
+	measure 'Context Growth' =
+			VAR Recent =
+			    CALCULATETABLE (
+			        ROW ( "@Sales", [Total Sales], "@Orders", [Total Orders] ),
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[year] = 2018,
+			        dim_date[month_number] IN { 5, 6, 7 }
+			    )
+			VAR Prior =
+			    CALCULATETABLE (
+			        ROW ( "@Sales", [Total Sales], "@Orders", [Total Orders] ),
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[year] = 2018,
+			        dim_date[month_number] IN { 2, 3, 4 }
+			    )
+			VAR PriorSales = MAXX ( Prior, [@Sales] )
+			RETURN
+			    IF (
+			        MAXX ( Recent, [@Orders] ) < 50 || MAXX ( Prior, [@Orders] ) < 50,
+			        "Too few orders to compare in 2018",
+			        "May-Jul vs Feb-Apr 2018: "
+			            & FORMAT ( DIVIDE ( MAXX ( Recent, [@Sales] ) - PriorSales, PriorSales ), "+0.0%;-0.0%", "en-US" )
+			    )
+		displayFolder: 9 Context
+		lineageTag: f309747a-490e-5f1d-9a10-dca8fb8241ad
+
+	/// Number of late orders.
+	measure 'Context On Time' =
+			FORMAT ( [Late Orders] + 0, "#,##0", "en-US" ) & " orders arrived late"
+		displayFolder: 9 Context
+		lineageTag: e2cddef0-65cd-5ece-969e-c1aa92422d83
+
+	/// Average score of late orders. Needs 50 reviewed late orders.
+	measure 'Context Review' =
+			VAR LateReviews =
+			    CALCULATE ( [Reviewed Orders], KEEPFILTERS ( fact_orders[is_late] = 1 ) )
+			VAR LateScore =
+			    CALCULATE ( [Average Review Score], KEEPFILTERS ( fact_orders[is_late] = 1 ) )
+			RETURN
+			    IF (
+			        LateReviews >= 50,
+			        "Late orders: " & FORMAT ( LateScore, "0.00", "en-US" ),
+			        "Too few late orders to compare"
+			    )
+		displayFolder: 9 Context
+		lineageTag: 2348c707-02a2-51c4-9b07-91cbab295bbf
+
+	/// Repeat customers out of all customers.
+	measure 'Context Repeat' =
+			FORMAT ( [Repeat Customers] + 0, "#,##0", "en-US" ) & " of "
+			    & FORMAT ( [Unique Customers] + 0, "#,##0", "en-US" ) & " customers"
+		displayFolder: 9 Context
+		lineageTag: cb4d53ba-0115-596d-893e-17b3bcc1813e
+
+	/// Number of orders with a review.
+	measure 'Context Reviews' =
+			FORMAT ( [Reviewed Orders] + 0, "#,##0", "en-US" ) & " reviewed orders"
+		displayFolder: 9 Context
+		lineageTag: c5cdaecb-14bf-52c5-b0cc-3780a1a77e2d
+
+	/// Share of the low scores that come from late orders. Needs 50 low scores.
+	measure 'Context Low Scores' =
+			VAR LowScores =
+			    CALCULATE ( [Reviewed Orders], KEEPFILTERS ( fact_orders[review_score] <= 2 ) )
+			VAR LateLowScores =
+			    CALCULATE (
+			        [Reviewed Orders],
+			        KEEPFILTERS ( fact_orders[review_score] <= 2 ),
+			        KEEPFILTERS ( fact_orders[is_late] = 1 )
+			    )
+			RETURN
+			    IF (
+			        LowScores >= 50,
+			        FORMAT ( DIVIDE ( LateLowScores + 0, LowScores ), "0.0%", "en-US" ) & " of these orders were late",
+			        "Too few low scores to compare"
+			    )
+		displayFolder: 9 Context
+		lineageTag: d0dd0a4d-1eae-5dba-80a3-64a318d7b86d
+
+	/// Average sales per seller.
+	measure 'Context Sellers' =
+			IF (
+			    ISBLANK ( [Active Sellers] ),
+			    "No active sellers",
+			    FORMAT ( DIVIDE ( [Total Sales], [Active Sellers] ), """R$""#,##0", "en-US" ) & " in sales each, on average"
+			)
+		displayFolder: 9 Context
+		lineageTag: 34dfa8eb-659c-50ae-a415-3feaba391266
+
+	/// Fixed text: the seller groups do not change with the Year filter.
+	measure 'Context Top Sellers' =
+			"Group set from sales in all years"
+		displayFolder: 9 Context
+		lineageTag: b1cc6b9a-de72-5ff5-b2f0-02324257da47
+
+	/// Number of deliveries behind the rate.
+	measure 'Context Deliveries' =
+			"of " & FORMAT ( [Measured Deliveries] + 0, "#,##0", "en-US" ) & " measured deliveries"
+		displayFolder: 9 Context
+		lineageTag: 2411def9-bb19-575d-b1b2-8db455513b47
+
+	/// Median delivery time.
+	measure 'Context Median Days' =
+			IF (
+			    ISBLANK ( [Median Delivery Days] ),
+			    "No measured deliveries",
+			    "Median: " & FORMAT ( [Median Delivery Days], "0.0", "en-US" ) & " days"
+			)
+		displayFolder: 9 Context
+		lineageTag: 3a0d3446-f666-5848-a5e1-87b7b51c802a
+
+	/// Late orders as a share of measured deliveries.
+	measure 'Context Late Rate' =
+			FORMAT ( [Late Delivery Rate] + 0, "0.0%", "en-US" ) & " of measured deliveries"
+		displayFolder: 9 Context
+		lineageTag: d0aa92b5-6109-5dd9-898a-823e89f1201d
+
+	/// Fixed text.
+	measure 'Context Days Early' =
+			"before the promised date"
+		displayFolder: 9 Context
+		lineageTag: 8cc8abf7-98ee-52de-81b4-284be97a4916
+
+	/// Late rate when the seller missed the shipping limit, and when not.
+	measure 'Context Shipping Limit' =
+			IF (
+			    ISBLANK ( [Late Rate, Limit Missed] ) || ISBLANK ( [Late Rate, Limit Met] ),
+			    "Too few orders to compare",
+			    FORMAT ( [Late Rate, Limit Missed], "0.0%", "en-US" ) & " of these arrived late, others "
+			        & FORMAT ( [Late Rate, Limit Met], "0.0%", "en-US" )
+			)
+		displayFolder: 9 Context
+		lineageTag: 0b7059f0-017f-5c52-8e28-81544380c40e
 
 	column x
 		dataType: string

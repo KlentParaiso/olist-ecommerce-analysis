@@ -272,13 +272,20 @@ MEASURE '_Measures'[Data Period] =
                 & " to " & FORMAT ( LastDay, "d mmm yyyy", "en-US" )
         )
 
-// Teal for complete months, gray for incomplete months.
+// Navy for the six months compared in the chart title, light blue for
+// other complete months, gray for incomplete months.
 MEASURE '_Measures'[Month Colour] =
-    IF ( MAX ( dim_date[is_complete_month] ) = 1, "#087F8C", "#CBD5E1" )
+    SWITCH (
+        TRUE (),
+        MAX ( dim_date[is_complete_month] ) = 0, "#C9CED4",
+        MAX ( dim_date[year] ) = 2018
+            && MAX ( dim_date[month_number] ) IN { 2, 3, 4, 5, 6, 7 }, "#12436D",
+        "#8FB3CF"
+    )
 
 // ---------------------------------------------------------------------
 // 8. TAKEAWAYS
-// One sentence for the subtitle of a chart. They change with the filters,
+// One sentence for the title of a chart. They change with the filters,
 // except where the comment says "fixed period".
 // ---------------------------------------------------------------------
 
@@ -317,26 +324,34 @@ MEASURE '_Measures'[Takeaway Recent Sales] =
     RETURN
         IF (
             RecentOrders < 50 || PriorOrders < 50,
-            "Too few orders to compare recent months.",
-            "May-Jul 2018 was " & FORMAT ( ABS ( Change ), "0.0%", "en-US" )
-                & IF ( Change < 0, " below", " above" ) & " Feb-Apr 2018."
-        ) & " Gray with * = incomplete month."
+            "Too few orders to compare recent months",
+            "Sales in May-Jul 2018 were " & FORMAT ( ABS ( Change ), "0.0%", "en-US" )
+                & IF ( Change < 0, " below", " above" ) & " Feb-Apr 2018"
+        )
 
-// Region with the most sales for the current filters.
+// Region with the most sales and region with the highest late rate.
+// Regions with fewer than 50 measured deliveries are ignored.
 MEASURE '_Measures'[Takeaway Top Region] =
     VAR Regions =
         FILTER (
-            ADDCOLUMNS ( VALUES ( dim_location[region] ), "@Sales", [Total Sales] ),
-            [@Sales] > 0
+            ADDCOLUMNS (
+                VALUES ( dim_location[region] ),
+                "@Sales", [Total Sales],
+                "@Rate", [Late Delivery Rate],
+                "@Orders", [Measured Deliveries]
+            ),
+            [@Orders] >= 50
         )
-    VAR TopRegion = TOPN ( 1, Regions, [@Sales], DESC )
+    VAR TopSales = TOPN ( 1, Regions, [@Sales], DESC )
+    VAR TopLate = TOPN ( 1, Regions, [@Rate], DESC )
     RETURN
         IF (
             COUNTROWS ( Regions ) > 1,
-            MAXX ( TopRegion, dim_location[region] ) & " brought in "
-                & FORMAT ( DIVIDE ( MAXX ( TopRegion, [@Sales] ), [Total Sales] ), "0.0%", "en-US" )
-                & " of sales.",
-            "Only one region in this selection."
+            MAXX ( TopSales, dim_location[region] ) & " brings "
+                & FORMAT ( DIVIDE ( MAXX ( TopSales, [@Sales] ), [Total Sales] ), "0.0%", "en-US" )
+                & " of sales; " & MAXX ( TopLate, dim_location[region] ) & " has the highest late rate, "
+                & FORMAT ( MAXX ( TopLate, [@Rate] ), "0.0%", "en-US" ),
+            "Not enough regions with 50 or more orders to compare"
         )
 
 // Share of sales from the ten largest categories for the current
@@ -352,12 +367,12 @@ MEASURE '_Measures'[Takeaway Top Categories] =
     RETURN
         IF (
             AllSales > 0,
-            "The top 10 brought in " & FORMAT ( DIVIDE ( TopSales, AllSales ), "0.0%", "en-US" )
-                & " of sales.",
-            "No sales for these filters."
+            "The top 10 categories bring " & FORMAT ( DIVIDE ( TopSales, AllSales ), "0.0%", "en-US" )
+                & " of sales",
+            "No sales for these filters"
         )
 
-// High-value customers with one order: share of customers and of sales.
+// Share of sales from high-value customers with one order.
 MEASURE '_Measures'[Takeaway Segments] =
     VAR HighValueOneOrder =
         TREATAS (
@@ -365,11 +380,9 @@ MEASURE '_Measures'[Takeaway Segments] =
             dim_customer[rfm_segment]
         )
     RETURN
-        "High-value customers with one order: "
-            & FORMAT ( CALCULATE ( [Segment Share of Customers], HighValueOneOrder ) + 0, "0.0%", "en-US" )
-            & " of customers, "
+        "High-value customers with one order bring "
             & FORMAT ( CALCULATE ( [Segment Share of Sales], HighValueOneOrder ) + 0, "0.0%", "en-US" )
-            & " of sales."
+            & " of sales"
 
 // Share of reviewed orders with 4 or 5 stars.
 MEASURE '_Measures'[Takeaway Scores] =
@@ -381,18 +394,18 @@ MEASURE '_Measures'[Takeaway Scores] =
     RETURN
         IF (
             ISBLANK ( [Reviewed Orders] ),
-            "No reviewed orders for these filters.",
-            FORMAT ( Good + 0, "0.0%", "en-US" ) & " gave 4 or 5 stars."
+            "No reviewed orders",
+            FORMAT ( Good + 0, "0.0%", "en-US" ) & " gave 4 or 5 stars"
         )
 
 // Share of sales from the bottom half of sellers. The groups are fixed.
 MEASURE '_Measures'[Takeaway Seller Groups] =
-    "The bottom half brought in "
+    "Bottom half: "
         & FORMAT (
             CALCULATE ( [Seller Group Share of Sales], dim_seller[seller_group] = "Bottom 50%" ) + 0,
             "0.0%",
             "en-US"
-        ) & " of sales."
+        ) & " of sales"
 
 // Share of orders and late orders in three months. Needs 50 late orders.
 // Fixed period: it ignores the Year filter.
@@ -416,11 +429,11 @@ MEASURE '_Measures'[Takeaway Peak Months] =
     RETURN
         IF (
             AllLate >= 50,
-            "Nov 2017, Feb 2018 and Mar 2018 had "
+            "Nov 2017, Feb 2018 and Mar 2018: "
                 & FORMAT ( DIVIDE ( PeakOrders, AllOrders ) + 0, "0.0%", "en-US" ) & " of orders and "
-                & FORMAT ( DIVIDE ( PeakLate, AllLate ) + 0, "0.0%", "en-US" ) & " of late orders.",
-            "Fewer than 50 late orders, so peaks are not compared."
-        ) & " Red = 10% or more. Dashed line = all months shown."
+                & FORMAT ( DIVIDE ( PeakLate, AllLate ) + 0, "0.0%", "en-US" ) & " of late orders",
+            "Fewer than 50 late orders, so peaks are not compared"
+        )
 
 // Region with the highest late rate. Regions with fewer than 50 measured
 // deliveries are ignored.
@@ -438,10 +451,9 @@ MEASURE '_Measures'[Takeaway Late Region] =
     RETURN
         IF (
             COUNTROWS ( Regions ) > 1,
-            MAXX ( TopRegion, dim_location[region] ) & ": "
-                & FORMAT ( MAXX ( TopRegion, [@Rate] ), "0.0%", "en-US" ) & ". All regions: "
-                & FORMAT ( [Late Delivery Rate], "0.0%", "en-US" ) & ".",
-            "Not enough regions to compare."
+            MAXX ( TopRegion, dim_location[region] ) & " has the highest late rate, "
+                & FORMAT ( MAXX ( TopRegion, [@Rate] ), "0.0%", "en-US" ),
+            "Not enough regions to compare"
         )
 
 // Average review score of on-time and late orders. Needs 50 reviewed
@@ -460,10 +472,178 @@ MEASURE '_Measures'[Takeaway Timing] =
     RETURN
         IF (
             LateReviews < 50 || ISBLANK ( OnTimeScore ),
-            "Too few reviews of late orders to compare.",
-            "On time: " & FORMAT ( OnTimeScore, "0.00", "en-US" ) & ". Late: "
-                & FORMAT ( LateScore, "0.00", "en-US" ) & ". This does not prove the cause."
+            "Too few reviews of late orders to compare",
+            "Late orders score " & FORMAT ( LateScore, "0.00", "en-US" ) & ", on-time orders "
+                & FORMAT ( OnTimeScore, "0.00", "en-US" )
         )
+
+// Categories with an average review score below 4.00. Only categories
+// with 100 or more reviewed orders are counted.
+MEASURE '_Measures'[Takeaway Low Categories] =
+    VAR Categories =
+        CALCULATETABLE (
+            FILTER (
+                ADDCOLUMNS ( VALUES ( dim_product[category] ), "@Score", [Category Review Score] ),
+                NOT ISBLANK ( [@Score] )
+            ),
+            REMOVEFILTERS ( dim_product )
+        )
+    VAR LowScores = COUNTROWS ( FILTER ( Categories, ROUND ( [@Score], 2 ) < 4 ) ) + 0
+    RETURN
+        IF (
+            COUNTROWS ( Categories ) > 0,
+            LowScores & " of " & COUNTROWS ( Categories ) & " categories score below 4.00",
+            "No category has 100 or more reviewed orders"
+        )
+
+// Sellers with 10% or more of their orders late. Only sellers with 50 or
+// more orders are counted.
+MEASURE '_Measures'[Takeaway Late Sellers] =
+    VAR Sellers =
+        FILTER (
+            ADDCOLUMNS (
+                VALUES ( dim_seller[seller_id] ),
+                "@Orders", [Seller Measured Orders],
+                "@Rate", [Seller Late Rate]
+            ),
+            [@Orders] >= 50
+        )
+    VAR LateSellers = COUNTROWS ( FILTER ( Sellers, [@Rate] >= 0.1 ) ) + 0
+    RETURN
+        IF (
+            COUNTROWS ( Sellers ) > 0,
+            LateSellers & " of " & COUNTROWS ( Sellers ) & " sellers have 10% or more of their orders late",
+            "No seller has 50 or more orders here"
+        )
+
+// ---------------------------------------------------------------------
+// 9. CONTEXT
+// The small line under each KPI. It gives the number something to be
+// compared with.
+// ---------------------------------------------------------------------
+
+// Average order value.
+MEASURE '_Measures'[Context Sales] =
+    IF (
+        ISBLANK ( [Total Orders] ),
+        "No delivered orders",
+        FORMAT ( [Average Order Value], """R$""#,##0.00", "en-US" ) & " per delivered order"
+    )
+
+// Customers, and the share with two or more orders in all years.
+MEASURE '_Measures'[Context Orders] =
+    FORMAT ( [Unique Customers] + 0, "#,##0", "en-US" ) & " customers, "
+        & FORMAT ( [Repeat Customer Rate] + 0, "0.0%", "en-US" ) & " came back"
+
+// The last three complete months against the three before. Needs 50 orders
+// in both periods. Fixed period: it ignores the Year filter.
+MEASURE '_Measures'[Context Growth] =
+    VAR Recent =
+        CALCULATETABLE (
+            ROW ( "@Sales", [Total Sales], "@Orders", [Total Orders] ),
+            REMOVEFILTERS ( dim_date ),
+            dim_date[year] = 2018,
+            dim_date[month_number] IN { 5, 6, 7 }
+        )
+    VAR Prior =
+        CALCULATETABLE (
+            ROW ( "@Sales", [Total Sales], "@Orders", [Total Orders] ),
+            REMOVEFILTERS ( dim_date ),
+            dim_date[year] = 2018,
+            dim_date[month_number] IN { 2, 3, 4 }
+        )
+    VAR PriorSales = MAXX ( Prior, [@Sales] )
+    RETURN
+        IF (
+            MAXX ( Recent, [@Orders] ) < 50 || MAXX ( Prior, [@Orders] ) < 50,
+            "Too few orders to compare in 2018",
+            "May-Jul vs Feb-Apr 2018: "
+                & FORMAT ( DIVIDE ( MAXX ( Recent, [@Sales] ) - PriorSales, PriorSales ), "+0.0%;-0.0%", "en-US" )
+        )
+
+// Number of late orders.
+MEASURE '_Measures'[Context On Time] =
+    FORMAT ( [Late Orders] + 0, "#,##0", "en-US" ) & " orders arrived late"
+
+// Average score of late orders. Needs 50 reviewed late orders.
+MEASURE '_Measures'[Context Review] =
+    VAR LateReviews =
+        CALCULATE ( [Reviewed Orders], KEEPFILTERS ( fact_orders[is_late] = 1 ) )
+    VAR LateScore =
+        CALCULATE ( [Average Review Score], KEEPFILTERS ( fact_orders[is_late] = 1 ) )
+    RETURN
+        IF (
+            LateReviews >= 50,
+            "Late orders: " & FORMAT ( LateScore, "0.00", "en-US" ),
+            "Too few late orders to compare"
+        )
+
+// Repeat customers out of all customers.
+MEASURE '_Measures'[Context Repeat] =
+    FORMAT ( [Repeat Customers] + 0, "#,##0", "en-US" ) & " of "
+        & FORMAT ( [Unique Customers] + 0, "#,##0", "en-US" ) & " customers"
+
+// Number of orders with a review.
+MEASURE '_Measures'[Context Reviews] =
+    FORMAT ( [Reviewed Orders] + 0, "#,##0", "en-US" ) & " reviewed orders"
+
+// Share of the low scores that come from late orders. Needs 50 low scores.
+MEASURE '_Measures'[Context Low Scores] =
+    VAR LowScores =
+        CALCULATE ( [Reviewed Orders], KEEPFILTERS ( fact_orders[review_score] <= 2 ) )
+    VAR LateLowScores =
+        CALCULATE (
+            [Reviewed Orders],
+            KEEPFILTERS ( fact_orders[review_score] <= 2 ),
+            KEEPFILTERS ( fact_orders[is_late] = 1 )
+        )
+    RETURN
+        IF (
+            LowScores >= 50,
+            FORMAT ( DIVIDE ( LateLowScores + 0, LowScores ), "0.0%", "en-US" ) & " of these orders were late",
+            "Too few low scores to compare"
+        )
+
+// Average sales per seller.
+MEASURE '_Measures'[Context Sellers] =
+    IF (
+        ISBLANK ( [Active Sellers] ),
+        "No active sellers",
+        FORMAT ( DIVIDE ( [Total Sales], [Active Sellers] ), """R$""#,##0", "en-US" ) & " in sales each, on average"
+    )
+
+// Fixed text: the seller groups do not change with the Year filter.
+MEASURE '_Measures'[Context Top Sellers] =
+    "Group set from sales in all years"
+
+// Number of deliveries behind the rate.
+MEASURE '_Measures'[Context Deliveries] =
+    "of " & FORMAT ( [Measured Deliveries] + 0, "#,##0", "en-US" ) & " measured deliveries"
+
+// Median delivery time.
+MEASURE '_Measures'[Context Median Days] =
+    IF (
+        ISBLANK ( [Median Delivery Days] ),
+        "No measured deliveries",
+        "Median: " & FORMAT ( [Median Delivery Days], "0.0", "en-US" ) & " days"
+    )
+
+// Late orders as a share of measured deliveries.
+MEASURE '_Measures'[Context Late Rate] =
+    FORMAT ( [Late Delivery Rate] + 0, "0.0%", "en-US" ) & " of measured deliveries"
+
+// Fixed text.
+MEASURE '_Measures'[Context Days Early] =
+    "before the promised date"
+
+// Late rate when the seller missed the shipping limit, and when not.
+MEASURE '_Measures'[Context Shipping Limit] =
+    IF (
+        ISBLANK ( [Late Rate, Limit Missed] ) || ISBLANK ( [Late Rate, Limit Met] ),
+        "Too few orders to compare",
+        FORMAT ( [Late Rate, Limit Missed], "0.0%", "en-US" ) & " of these arrived late, others "
+            & FORMAT ( [Late Rate, Limit Met], "0.0%", "en-US" )
+    )
 
 // ---------------------------------------------------------------------
 // KPI CHECK: run this with no filters and compare with the guide.

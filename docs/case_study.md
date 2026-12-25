@@ -91,17 +91,17 @@ To avoid conclusions from small groups, sellers need at least 50 orders, categor
 
 The Power BI dashboard has three pages with shared filters for year, region and state. The images below are screenshots from Power BI Desktop with no filters applied. 1,667 values from the dashboard's data model were compared with SQL, and all of them matched.
 
-**Page 1. Executive Overview:** Is the business growing, and where do sales come from?
+**Page 1. Overview:** Are sales still growing, and where is service weak?
 
-![Screenshot of the Executive Overview dashboard page](images/preview_page_1.png)
+![Overview page with key figures, monthly sales, a table of regions and the top 10 categories](images/preview_page_1.png)
 
-**Page 2. Customer & Product Analytics:** Do customers return, are they satisfied, and how much do sales depend on a few sellers?
+**Page 2. Customers and products:** Do customers come back, and are they satisfied?
 
-![Screenshot of the Customer and Product Analytics dashboard page](images/preview_page_2.png)
+![Customers and products page with customer segments, review scores, seller groups and categories](images/preview_page_2.png)
 
-**Page 3. Delivery & Operational Performance:** When and where are orders late, and how do late orders score?
+**Page 3. Delivery:** When and where are deliveries late?
 
-![Screenshot of the Delivery and Operational Performance dashboard page](images/preview_page_3.png)
+![Delivery page with late rates by month and region, sellers and review scores by delivery timing](images/preview_page_3.png)
 
 The project file is [`powerbi/olist_dashboard.pbip`](../powerbi/olist_dashboard.pbip). The [dashboard guide](dashboard_guide.md) explains how to open it.
 

@@ -68,31 +68,31 @@ These are proposals based on historical data. None of them has been implemented.
 
 The Power BI dashboard has three pages with shared filters for year, region and state. The screenshots below show the dashboard with no filters applied.
 
-**Executive Overview:** Is the business growing, and where do sales come from?
+**Overview:** Are sales still growing, and where is service weak?
 
-![Executive Overview page with sales, orders, customers and monthly sales](docs/images/preview_page_1.png)
+![Overview page with key figures, monthly sales, a table of regions and the top 10 categories](docs/images/preview_page_1.png)
 
-**Customer & Product Analytics:** Do customers return, are they satisfied, and how much do sales depend on a few sellers?
+**Customers and products:** Do customers come back, and are they satisfied?
 
-![Customer and Product Analytics page with repeat rate, segments, reviews and sellers](docs/images/preview_page_2.png)
+![Customers and products page with customer segments, review scores, seller groups and categories](docs/images/preview_page_2.png)
 
-**Delivery & Operational Performance:** When and where are orders late, and how do late orders score?
+**Delivery:** When and where are deliveries late?
 
-![Delivery and Operational Performance page with late rates by month and state](docs/images/preview_page_3.png)
+![Delivery page with late rates by month and region, sellers and review scores by delivery timing](docs/images/preview_page_3.png)
 
 ## Methodology and tools
 
 1. **Cleaning (Python).** The nine original files were checked and cleaned. Unusual values were flagged, not deleted, and every decision is recorded.
 2. **Database (SQL).** The data was loaded into a SQLite database built as a star schema: a simple layout where tables of events (orders, items, payments) link to shared lookup tables (date, customer, location, product, seller).
 3. **Analysis (SQL and Python).** Growth was compared using complete months only. Customers were grouped with RFM segmentation, which scores customers by how recently, how often and how much they bought. Groups that were too small were not compared (for example, sellers need at least 50 orders).
-4. **Dashboard (Power BI).** Three pages with 45 measures written in DAX, Power BI's formula language.
+4. **Dashboard (Power BI).** Three pages with 62 measures written in DAX, Power BI's formula language.
 5. **Checks.** The main results were calculated twice, in SQL and in Python, and compared. 1,667 values from the dashboard's data model were compared with SQL, and all of them matched.
 
 | Tool | Used for |
 |---|---|
 | **Python** (pandas, matplotlib) | Data cleaning, validation and charts |
 | **SQL** (SQLite) | Star schema database, main analysis and checks |
-| **Power BI** (DAX) | Three-page dashboard with 45 measures |
+| **Power BI** (DAX) | Three-page dashboard with 62 measures |
 | **Claude Code** | AI assistance ([details](docs/ai_assistance.md)) |
 
 ## Documentation and reproduction

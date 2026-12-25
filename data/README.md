@@ -48,7 +48,7 @@ python src/export_powerbi.py
 
 Each script checks its results and stops if something is wrong.
 
-**4. Open the dashboard.** Open `powerbi/olist_dashboard.pbip`, set **DataFolder** to the full path of your `data/powerbi` folder, and refresh. The [dashboard guide](../docs/dashboard_guide.md#use-the-finished-project) shows each step. Total merchandise sales should be R$13,221,498.
+**4. Open the dashboard.** Open `powerbi/olist_dashboard.pbip`, set **DataFolder** to the full path of your `data/powerbi` folder, and refresh. The [dashboard guide](../docs/dashboard_guide.md#use-the-finished-project) shows each step. Merchandise sales should be R$13,221,498.
 
 ## 3. Folders
 

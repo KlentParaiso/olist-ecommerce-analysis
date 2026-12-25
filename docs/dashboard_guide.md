@@ -13,7 +13,7 @@ This guide has two parts:
 | `powerbi/olist_dashboard.pbip` | **The finished dashboard. Open this file.** |
 | `powerbi/olist_dashboard.Report/` | The three pages. Do not move or rename it. |
 | `powerbi/olist_dashboard.SemanticModel/` | The tables, relationships and measures. Do not move or rename it. |
-| `powerbi/measures.dax` | All 45 measures: 36 for metrics and labels, 9 for takeaway sentences |
+| `powerbi/measures.dax` | All 62 measures: 36 for metrics and labels, 11 for chart titles, 15 for the line under each KPI |
 | `powerbi/theme.json` | Colours, fonts and table style |
 | `docs/images/` | Previews of the three pages, to compare with your work |
 | `src/export_powerbi.py` | Creates the CSV files again and checks them |
@@ -25,7 +25,7 @@ This guide has two parts:
 
 ### Open it
 
-1. Double-click `powerbi/olist_dashboard.pbip`. It was tested with Power BI Desktop 2.160. An older version may not open it.
+1. Double-click `powerbi/olist_dashboard.pbip`. It was tested with Power BI Desktop 2.161. An older version may not open it.
 2. After a download from GitHub, the cards show `--`, because the data is not included. Create the CSV files first (see the [setup steps](../data/README.md#2-install-and-run-the-scripts)).
 3. Set the data folder and refresh, as shown below. After you save, the numbers appear immediately the next time.
 
@@ -43,7 +43,7 @@ You only need this when the project folder moves.
 
 1. If the CSV files changed, run `python src/export_powerbi.py` first.
 2. Click **Home > Refresh**. If you see a yellow or gray bar with **Refresh now**, you can click that too.
-3. Check that Total merchandise sales is **R$13,221,498**.
+3. Check that Merchandise sales is **R$13,221,498**.
 
 ### Save it as a PBIX file
 
@@ -65,11 +65,11 @@ PBIP files are text, so GitHub can show your changes. The `.gitignore` file keep
 | On the page | What it means |
 |---|---|
 | **Sales growth, Feb-Jul 2018 vs 2017** | Always February to July 2018 against February to July 2017. It ignores the Year filter and clicks on a month. Region and State still change it. |
-| **Repeat customers (all-time status)** | A customer is "repeat" if they have two or more orders in all years. The Year filter changes which customers are counted, but not their status. |
-| **Top 10% seller share (all-time)** | The top 10% group is set from sales in all years. The Year filter changes which sales are counted, but not the group. |
+| **Repeat customers** | A customer is "repeat" if they have two or more orders in all years. The Year filter changes which customers are counted, but not their status. |
+| **Sales from the top 10% of sellers** | The top 10% group is set from sales in all years. The Year filter changes which sales are counted, but not the group. |
 | **Customer segments** (fixed groups) | The same: segments are set once from all orders. |
-| **Share of sales by seller group** (fixed groups) | The same: groups are set once from all sales. |
-| **"May-Jul 2018 was ..." and "Nov 2017, Feb 2018 and Mar 2018 had ..."** | These two sentences always use the same months. Region and State still change them. |
+| **Seller groups** (fixed groups) | The same: groups are set once from all sales. |
+| **"Sales in May-Jul 2018 were ..." and "Nov 2017, Feb 2018 and Mar 2018: ..."** | These two chart titles always use the same months. The line under the growth card does too. Region and State still change them. |
 
 ---
 
@@ -77,9 +77,9 @@ PBIP files are text, so GitHub can show your changes. The `.gitignore` file keep
 
 | Page | Questions it answers |
 |---|---|
-| 1. Executive Overview | How much was sold? Is it growing? Which regions and categories sell the most? |
-| 2. Customer & Product Analytics | Do customers come back? Are they satisfied? How much do sales depend on a few sellers? |
-| 3. Delivery & Operational Performance | Are orders on time? When and where are they late? Do late orders have lower scores? |
+| 1. Overview | How much was sold? Is it still growing? Which regions and categories sell the most? Where is service weak? |
+| 2. Customers and products | Do customers come back? Are they satisfied? How much do sales depend on a few sellers? |
+| 3. Delivery | Are orders on time? When and where are they late? Do late orders have lower scores? |
 
 **Page 1**
 
@@ -227,7 +227,7 @@ Without this, months appear in alphabetical order.
 1. Open **DAX query view** (left side of the window).
 2. Open `powerbi/measures.dax` in a text editor. Copy everything and paste it into the query window.
 3. Click **Run**. A table with 23 KPIs appears. Compare it with step 15.
-4. Click **Update model with changes**. This adds the 45 measures to `_Measures`.
+4. Click **Update model with changes**. This adds the 62 measures to `_Measures`.
 5. In the Data pane, delete or hide the empty column in `_Measures`.
 
 If this option is not available, add the measures one by one with **New measure**. Copy only the name in the square brackets and the formula after it. For example: `Total Orders = CALCULATE ( ... )`.
@@ -245,7 +245,7 @@ Select a measure and use **Measure tools**. For a custom format, type it in the 
 | `#,##0` | Total Orders, Unique Customers, Repeat Customers, Reviewed Orders, Active Sellers, Measured Deliveries, Late Orders, Seller Measured Orders |
 | `0.00` | Average Review Score, Category Review Score, Seller Review Score |
 | `0.0` | Average Delivery Days, Median Delivery Days, Average Days Early |
-| No format | Data Period, Month Colour and the 9 Takeaway measures |
+| No format | Data Period, Month Colour, the 11 Takeaway measures and the 15 Context measures |
 
 Type "R$" yourself. The automatic currency option may use your own country's currency.
 
@@ -258,20 +258,22 @@ Type "R$" yourself. The automatic currency option may use your own country's cur
 1. Open **Report view**.
 2. Go to **View > Themes > Browse for themes** and choose `powerbi/theme.json`.
 3. Click an empty area. In the **Format** pane, under **Canvas settings**, set **Type** to **16:9**. The size is 1280 × 720.
-4. Rename the page to `Executive Overview`.
+4. Rename the page to `Overview`.
 
 The theme sets the white page, the Segoe UI font, the title and table styles, and turns off borders, shadows and round corners. You do not need to set these again.
 
 | Colour | Code | Used for |
 |---|---|---|
-| Charcoal | `#182230` | Titles and numbers |
-| Slate | `#526070` | Labels, takeaways and notes |
-| Teal | `#087F8C` | Main bars |
-| Red | `#B42318` | Weak results only: late deliveries, low scores and missed limits |
-| Gray | `#AAB7C4` | Second bar and 3-star reviews |
-| Pale gray | `#CBD5E1` | Incomplete months |
-| Light gray | `#F1F5F9` | Filter boxes and table headers |
-| Line gray | `#D8DFE7` | Thin lines between sections |
+| Dark blue-black | `#1B2430` | Titles and numbers |
+| Slate | `#59636F` | Labels, subtitles and notes |
+| Navy | `#12436D` | Main bars, the active page and the Clear filters link |
+| Light blue | `#8FB3CF` | Months that are not part of the comparison |
+| Red | `#B3261E` | Weak results only: late deliveries, low scores and missed limits |
+| Gray | `#C9CED4` | Second bar, 3-star reviews and incomplete months |
+| Light gray | `#F3F5F7` | Filter boxes |
+| Line gray | `#D9DEE4` | Thin lines between sections |
+
+**The red rules are the same on every page:** 10% or more of orders late, a review score below 4.00, or 20% or more of orders shipped after the limit.
 
 **How to set an exact position:** select a visual, then open **Format > General > Properties**. Type **Width** and **Height** under Size, and **Horizontal** and **Vertical** under Position. In this guide, X = Horizontal and Y = Vertical.
 
@@ -283,149 +285,165 @@ Build these once on page 1. Every page uses the same left and right margins: X =
 
 | # | Visual | X | Y | Width | Height | Content |
 |---|---|---:|---:|---:|---:|---|
-| A | Text box | 32 | 11 | 560 | 36 | Page title |
-| B | Card | 20 | 42 | 560 | 28 | `Data Period` |
-| C | Slicer | 704 | 13 | 110 | 52 | `dim_date[year]` |
-| D | Slicer | 826 | 13 | 134 | 52 | `dim_location[region]` |
-| E | Slicer | 972 | 13 | 172 | 52 | `dim_location[state_name]` |
-| F | Button | 1160 | 35 | 88 | 26 | Clear filters |
-| G | Rectangle | 32 | 76 | 1216 | 1 | Line under the header |
-| H | Card | 20 | 84 | 1240 | 68 | 5 KPIs of the page |
-| I | 4 rectangles | 268, 516, 764, 1012 | 94 | 1 | 48 | Lines between the KPIs |
-| J | Rectangle | 32 | 160 | 1216 | 1 | Line under the KPIs |
-| K | Text box | 32 | 690 | 1216 | 18 | Notes of the page |
+| A | Text box | 32 | 11 | 420 | 20 | `Olist marketplace report` |
+| B | 3 buttons | 910, 1000, 1170 | 6 | 90, 170, 78 | 28 | Page tabs: `Overview`, `Customers and products`, `Delivery` |
+| C | Rectangle | 8 to the right of the active tab | 35 | 16 less than the tab | 3 | Line under the active tab |
+| D | Rectangle | 32 | 38 | 1216 | 1 | Line under the tabs |
+| E | Text box | 32 | 50 | 660 | 32 | The question of the page |
+| F | Card | 20 | 78 | 660 | 26 | `Data Period` |
+| G | Slicer | 712 | 50 | 110 | 50 | `dim_date[year]` |
+| H | Slicer | 834 | 50 | 134 | 50 | `dim_location[region]` |
+| I | Slicer | 980 | 50 | 172 | 50 | `dim_location[state_name]` |
+| J | Button | 1172 | 74 | 76 | 24 | Clear filters |
+| K | 2 rectangles | 32 | 112 and 196 | 1216 | 1 | Lines above and below the KPIs |
+| L | Card | 20 | 113 | 1240 | 62 | 5 KPIs of the page |
+| M | Card | 20 | 168 | 1240 | 26 | The 5 Context measures, one under each KPI |
+| N | Rectangle | 32 | 680 | 1216 | 1 | Line above the notes |
+| O | Text box | 32 | 685 | 1216 | 32 | Notes of the page, in two lines |
 
 Settings:
 
-- **A:** Segoe UI Semibold, 17 pt, `#182230`.
-- **B:** value font Segoe UI, 9 pt, `#526070`, left. Display units: None. Label, card background and card border: off.
-- **C, D, E:**
+- **A:** Segoe UI Semibold, 9.5 pt, `#1B2430`. **E:** the same font, 15 pt.
+- **B:**
+  - **Insert > Buttons > Blank**. Text 9.5 pt, `#59636F`. The active page: Segoe UI Semibold, `#12436D`.
+  - Turn on **Action**. Type: **Page navigation**. Destination: the page with the same name.
+- **C:** fill `#12436D`.
+- **F and M:** value font Segoe UI, 9 pt, `#59636F`, left. Label, background and border: off.
+- **G, H, I:**
   - Slicer settings > Style: **Dropdown**.
-  - Slicer header: on, `#526070`, 8 pt. Rename the fields to `Year`, `Region` and `State`.
-  - Values: 9 pt, `#182230`, background `#F1F5F9`.
-- **F:**
+  - Slicer header: on, `#59636F`, 8 pt. Rename the fields to `Year`, `Region` and `State`.
+  - Values: 9 pt, `#1B2430`, background `#F3F5F7`.
+- **J:**
   - **Insert > Buttons > Clear all slicers**.
-  - Button text: `Clear filters`, Segoe UI Semibold, 9 pt, `#087F8C`, right. Icon, border and fill: off.
-  - Hold **Ctrl** when you click the button in Power BI Desktop.
-- **G, I, J:** **Insert > Shapes > Rectangle**. Fill `#D8DFE7`, border off.
-- **H:**
+  - Button text: `Clear filters`, Segoe UI Semibold, 9.5 pt, `#12436D`, right. Icon, border and fill: off.
+- **D, K, N:** **Insert > Shapes > Rectangle**. Fill `#D9DEE4`, border off. The line above the KPIs is `#1B2430`.
+- **L:**
   - Use the **Card** visual that can hold several fields. Some versions call it **Card (new)**.
   - Layout: 5 columns, space between cards 0.
-  - Values: Segoe UI Semibold, 20 pt, `#182230`, left. **Display units: None**, so you see 96,478 and not 96K.
-  - Label: above the value, 9 pt, `#526070`, left.
+  - Values: Segoe UI Semibold, 20 pt, `#1B2430`, left. **Display units: None**, so you see 96,478 and not 96K.
+  - Label: above the value, 9 pt, `#59636F`, left.
   - Card background and border: off.
-- **K:** Segoe UI, 8 pt, `#526070`.
+- **O:** Segoe UI, 8 pt, `#59636F`.
+
+In Power BI Desktop, hold **Ctrl** when you click a page tab or Clear filters.
 
 To rename a field only in a visual, double-click its name in the **Build visual** pane.
 
-**Takeaways:** most charts have one sentence under the title. It comes from a measure:
+**Chart titles:** every chart title is a result, not a description. It comes from a Takeaway measure:
 
-1. Select the chart and open **Format > General > Title > Subtitle**.
+1. Select the chart and open **Format > General > Title**.
 2. Click **fx** next to the text. Choose **Field value** and the measure named in the steps below.
+3. Turn on **Subtitle** and type the text from the steps below. It says what is measured and in which unit.
 
-The sentences change with the three filters. They do not change when you click a bar. If there are too few orders to compare, the sentence says so.
+The titles change with the three filters. If there are too few orders to compare, the title says so.
 
-**Colour rules:** for a bar chart, open **Bars** (or **Columns**) **> Color > fx** and choose **Rules**. For a table, open **Cell elements**, choose the column, and turn on **Font color** or **Data bars**.
+**Colour rules:** for a bar chart, open **Bars** (or **Columns**) **> Color > fx** and choose **Rules**. For a table, open **Cell elements**, choose the column, and turn on **Font color**.
 
-### Step 11. Page 1: Executive Overview
+### Step 11. Page 1: Overview
 
-**KPI card (H):** add the measures in this order.
+**Question (E):** `Are sales still growing, and where is service weak?`
 
-| Measure | Rename to | Expected value |
-|---|---|---:|
-| Total Sales | Merchandise sales | R$13,221,498 |
-| Total Orders | Delivered orders | 96,478 |
-| Unique Customers | Unique customers | 93,358 |
-| Average Order Value | Average order value | R$137.04 |
-| Sales Growth Feb-Jul | Sales growth, Feb-Jul 2018 vs 2017 | +134.4% |
+**KPI cards (L and M):** add the measures in this order.
+
+| Measure | Rename to | Expected value | Context measure (M) |
+|---|---|---:|---|
+| Total Sales | Merchandise sales | R$13,221,498 | Context Sales |
+| Total Orders | Delivered orders | 96,478 | Context Orders |
+| Sales Growth Feb-Jul | Sales growth, Feb-Jul 2018 vs 2017 | +134.4% | Context Growth |
+| On-Time Delivery Rate | Delivered on time | 93.2% | Context On Time |
+| Average Review Score | Average review score (1 to 5) | 4.16 | Context Review |
 
 **Charts and lines:**
 
 | Visual | Type | X | Y | Width | Height |
 |---|---|---:|---:|---:|---:|
-| Monthly sales | Stacked column chart | 32 | 174 | 846 | 276 |
-| Line | Rectangle | 32 | 464 | 846 | 1 |
-| Sales by region | Stacked bar chart | 32 | 478 | 846 | 200 |
-| Line | Rectangle | 893 | 174 | 1 | 502 |
-| Top categories | Stacked bar chart | 908 | 174 | 340 | 504 |
+| Monthly sales | Stacked column chart | 32 | 206 | 836 | 250 |
+| Line | Rectangle | 32 | 463 | 836 | 1 |
+| Regions | Table | 32 | 472 | 836 | 206 |
+| Line | Rectangle | 884 | 206 | 1 | 464 |
+| Top categories | Clustered bar chart | 900 | 206 | 348 | 468 |
 
 **Monthly sales**
-- X-axis: `dim_date[month_label]`, 7.8 pt. Y-axis: `Total Sales`, 8 pt, 1 decimal. Tooltips: `Total Orders`, `Average Order Value`.
-- Title: `Monthly merchandise sales (BRL)`. Subtitle: `Takeaway Recent Sales`.
+- X-axis: `dim_date[month_label]`, 7.3 pt. Y-axis: `Total Sales`. Tooltips: `Total Orders`, `Average Order Value`.
+- Title: `Takeaway Recent Sales`. Subtitle: `Merchandise sales per month, R$ thousand. Dark bars are the six months compared. Gray bars with * are incomplete months.`
 - Filter on this visual: `is_trend_period` is 1.
-- Sort: … menu > Sort axis > `month_label`, ascending. Data labels: off.
+- Sort: … menu > Sort axis > `month_label`, ascending.
+- Data labels: on, 8 pt, outside end, display units Thousands, 0 decimals. Y-axis: off.
 - Column colour: **fx > Field value > Month Colour**.
 
-**Sales by region**
-- Y-axis: `dim_location[region]`. X-axis: `Total Sales`. Tooltips: `Region Share of Sales`, `Total Orders`.
-- Title: `Sales by customer region (BRL)`. Subtitle: `Takeaway Top Region`.
-- Data labels: on, outside end, display units Auto, 2 decimals. X-axis: off. Sort by `Total Sales`, descending.
+**Regions**
+- Columns: `region` (Customer region), `Total Sales` (Sales), `Region Share of Sales` (Share of sales), `Total Orders` (Orders), `Average Order Value` (Average order), `Late Delivery Rate` (Late rate), `Average Review Score` (Review score).
+- Title: `Takeaway Top Region`. Subtitle: `Sales and service by customer region. Red = 10% or more of orders late, or a review score below 4.00.`
+- Late rate: font colour rule, red at 0.1 or more. Review score: font colour rule, red below 3.995. This is the same as below 4.00 after rounding.
+- Totals: on, label `All regions`. Sort by Sales, descending.
+- Column widths: 180, 125, 110, 95, 115, 90, 100. Align the number columns to the right, and apply it to the header too.
 
 **Top categories**
 - Y-axis: `dim_product[category]`. X-axis: `Total Sales`. Tooltips: `Category Share of Sales`, `Total Orders`.
-- Title: `Top 10 product categories (BRL)`. Subtitle: `Takeaway Top Categories`.
+- Title: `Takeaway Top Categories`. Subtitle: `Merchandise sales by product category, in R$`.
 - Filter on `category`: **Top N**, Top 10, by value `Total Sales`.
-- Data labels and sort: the same as Sales by region.
+- Data labels: on, outside end, display units Auto, 2 decimals. X-axis: off. Sort by `Total Sales`, descending.
 
-**Notes (K):**
-> Sales are product prices of delivered orders, without freight. They are not profit. Sales growth and the May-Jul comparison use fixed months and ignore the Year filter. January 2017 starts on the 5th. August 2018 has very few orders after the 21st.
+**Notes (O):**
+> Sales are product prices of delivered orders, without freight. They are not profit. Late = delivered after the promised date. Growth and the May-Jul comparison use fixed months and ignore the Year filter.
+>
+> \* January 2017 starts on the 5th; August 2018 has very few orders after the 21st. Source: Brazilian E-Commerce Public Dataset by Olist, Kaggle (CC BY-NC-SA 4.0).
 
-**Create the other pages:** when page 1 is ready, right-click its tab and choose **Duplicate page** twice. On the copies, delete the charts and the two lines between them. Change the title and notes, and replace the KPI fields. If Power BI asks to sync the slicers, choose **Sync**.
+**Create the other pages:** when page 1 is ready, right-click its tab and choose **Duplicate page** twice. On the copies, delete the charts and the two lines between them. Change the question, the active tab and the notes, and replace the KPI fields. If Power BI asks to sync the slicers, choose **Sync**.
 
-### Step 12. Page 2: Customer & Product Analytics
+### Step 12. Page 2: Customers and products
 
-**KPI card (H):**
+**Question (E):** `Do customers come back, and are they satisfied?`
 
-| Measure | Rename to | Expected value |
-|---|---|---:|
-| Repeat Customer Rate | Repeat customers (all-time status) | 3.0% |
-| Average Review Score | Average review score (1 to 5) | 4.16 |
-| Low Score Share | Low scores (1 or 2 stars) | 12.8% |
-| Active Sellers | Sellers with a delivered order | 2,970 |
-| Top 10% Seller Share | Top 10% seller share (all-time) | 67.1% |
+**KPI cards (L and M):**
+
+| Measure | Rename to | Expected value | Context measure (M) |
+|---|---|---:|---|
+| Repeat Customer Rate | Repeat customers | 3.0% | Context Repeat |
+| Average Review Score | Average review score (1 to 5) | 4.16 | Context Reviews |
+| Low Score Share | Low scores (1 or 2 stars) | 12.8% | Context Low Scores |
+| Active Sellers | Sellers with a delivered order | 2,970 | Context Sellers |
+| Top 10% Seller Share | Sales from the top 10% of sellers | 67.1% | Context Top Sellers |
 
 **Charts and lines:**
 
 | Visual | Type | X | Y | Width | Height |
 |---|---|---:|---:|---:|---:|
-| Customer segments | Clustered bar chart | 32 | 174 | 496 | 284 |
-| Line | Rectangle | 32 | 470 | 496 | 1 |
-| Review scores | Stacked column chart | 32 | 484 | 232 | 194 |
-| Line | Rectangle | 280 | 484 | 1 | 192 |
-| Seller groups | Stacked bar chart | 296 | 484 | 232 | 194 |
-| Line | Rectangle | 548 | 174 | 1 | 502 |
-| Categories | Table | 568 | 174 | 680 | 492 |
+| Customer segments | Clustered bar chart | 32 | 206 | 496 | 272 |
+| Line | Rectangle | 32 | 484 | 496 | 1 |
+| Review scores | Stacked column chart | 32 | 493 | 236 | 185 |
+| Line | Rectangle | 282 | 493 | 1 | 177 |
+| Seller groups | Clustered bar chart | 298 | 493 | 230 | 185 |
+| Line | Rectangle | 544 | 206 | 1 | 464 |
+| Categories | Table | 560 | 206 | 688 | 470 |
 
 **Customer segments**
-- Y-axis: `dim_customer[rfm_segment]`. X-axis: `Segment Share of Customers` (rename to `Share of customers`) and `Segment Share of Sales` (rename to `Share of sales`).
-- Title: `Customer segments: share of customers and sales`. Subtitle: `Takeaway Segments`.
-- Colours: customers `#AAB7C4`, sales `#087F8C`. Data labels: on, 1 decimal. X-axis: off. Legend: top.
-- Y-axis: maximum width 48%. Sort by `rfm_segment`, ascending.
+- Y-axis: `dim_customer[rfm_segment]`, maximum width 48%. X-axis: `Segment Share of Customers` (rename to `Share of customers`) and `Segment Share of Sales` (rename to `Share of sales`).
+- Title: `Takeaway Segments`. Subtitle: `% of customers and % of sales by customer segment`.
+- Colours: customers `#C9CED4`, sales `#12436D`. Data labels: on, 8 pt, 1 decimal. X-axis: off. Legend: top. Sort by `rfm_segment`, ascending.
 
 **Review scores**
-- X-axis: `fact_orders[review_score]`. Y-axis: `Score Share of Reviews`. Tooltips: `Reviewed Orders`.
-- Title: `Orders by review score`. Subtitle: `Takeaway Scores`.
-- X-axis: type **Categorical**, title on (`Stars`). Y-axis: off. Data labels: on, 1 decimal.
-- Colour rule on `Average Review Score`: below 2.5 red, below 3.5 gray, 3.5 or more teal.
+- X-axis: `fact_orders[review_score]`, type **Categorical**. Y-axis: `Score Share of Reviews`, axis off. Tooltips: `Reviewed Orders`.
+- Title: `Takeaway Scores`. Subtitle: `% of reviewed orders, by stars`. Data labels: on, 1 decimal.
+- Colour rule on `Average Review Score`: below 2.5 red, below 3.5 gray, 3.5 or more navy.
 - Filter on this visual: `Reviewed Orders` is greater than or equal to 1. Sort by `review_score`, ascending.
 
 **Seller groups**
-- Y-axis: `dim_seller[seller_group]`, maximum width 45%. X-axis: `Seller Group Share of Sales`. Tooltips: `Active Sellers`, `Total Sales`.
-- Title: `Share of sales by seller group`. Subtitle: `Takeaway Seller Groups`.
-- Data labels: on, 1 decimal. X-axis: off. Sort by `seller_group`, ascending.
+- Y-axis: `dim_seller[seller_group]`, maximum width 45%. X-axis: `Seller Group Share of Sales`, axis off. Tooltips: `Active Sellers`, `Total Sales`.
+- Title: `Takeaway Seller Groups`. Subtitle: `% of sales, by rank of the seller`. Data labels: on, 1 decimal. Sort by `seller_group`, ascending.
 
 **Categories**
-- Columns: `category` (Category), `Total Sales` (Sales), `Category Share of Sales` (Share of sales), `Total Orders` (Orders), `Category Review Score` (Review score).
-- Title: `Product category performance`. Subtitle: `Red = review score below 4.00. Scores need at least 100 reviewed orders.`
+- Columns: `category` (Product category), `Total Sales` (Sales), `Category Share of Sales` (Share of sales), `Total Orders` (Orders), `Category Review Score` (Review score).
+- Title: `Takeaway Low Categories`. Subtitle: `Red = review score below 4.00. Scores need at least 100 reviewed orders.`
 - Filter on this visual: `Total Orders` is greater than or equal to 1.
-- Sales: data bars on, `#B9DADE`. Review score: font colour rule, red below 3.995. This is the same as below 4.00 after rounding.
+- Review score: font colour rule, red below 3.995.
 - Totals: off. An order with two categories is in two rows, so the rows do not add up to the order total.
-- Column widths: Category 210, Sales 170, Share of sales 100, Orders 75, Review score 95. Drag the column borders.
-- Specific column: align the four number columns to the right, and apply it to the header too.
-- Sort by Sales, descending.
+- Column widths: 238, 120, 115, 85, 105. Align the number columns to the right. Sort by Sales, descending.
 
-**Notes (K):**
-> Repeat status, customer segments and seller groups are fixed. They use all orders in the data. The Year filter changes which orders are counted, but not these groups.
+**Notes (O):**
+> Repeat status, customer segments and seller groups are fixed: they use all orders in the data. The Year filter changes which orders are counted, but not these groups. High value = the 40% of customers who spent most.
+>
+> An order with two categories is in two rows of the table. Source: Brazilian E-Commerce Public Dataset by Olist, Kaggle (CC BY-NC-SA 4.0).
 
 **How to read the customer segments**
 
@@ -437,59 +455,63 @@ The sentences change with the three filters. They do not change when you click a
 
 These are our own RFM rules (recency, frequency and monetary value) for this project. They are not an Olist standard. 97% of customers have only one order, so the usual frequency score is not useful here.
 
-### Step 13. Page 3: Delivery & Operational Performance
+### Step 13. Page 3: Delivery
 
-**KPI card (H):**
+**Question (E):** `When and where are deliveries late?`
 
-| Measure | Rename to | Expected value |
-|---|---|---:|
-| On-Time Delivery Rate | On-time delivery rate | 93.2% |
-| Average Delivery Days | Average delivery time (days) | 12.6 |
-| Late Orders | Late orders | 6,534 |
-| Average Days Early | Average days early | 11.9 |
-| Missed Shipping Limit Rate | Shipped after the seller's limit | 9.1% |
+**KPI cards (L and M):**
+
+| Measure | Rename to | Expected value | Context measure (M) |
+|---|---|---:|---|
+| On-Time Delivery Rate | Delivered on time | 93.2% | Context Deliveries |
+| Late Orders | Late orders | 6,534 | Context Late Rate |
+| Average Delivery Days | Average delivery time (days) | 12.6 | Context Median Days |
+| Average Days Early | Average days early | 11.9 | Context Days Early |
+| Missed Shipping Limit Rate | Shipped after the seller's limit | 9.1% | Context Shipping Limit |
 
 **Charts and lines:**
 
 | Visual | Type | X | Y | Width | Height |
 |---|---|---:|---:|---:|---:|
-| Late rate by month | Line and clustered column chart | 32 | 174 | 846 | 238 |
-| Late rate by region | Stacked bar chart | 908 | 174 | 340 | 238 |
-| Line | Rectangle | 893 | 174 | 1 | 502 |
-| 2 lines | Rectangle | 32 and 908 | 424 | 846 and 340 | 1 |
-| Seller table | Table | 32 | 438 | 846 | 239 |
-| Score by delivery timing | Stacked bar chart | 908 | 438 | 340 | 244 |
+| Late rate by month | Line and clustered column chart | 32 | 206 | 836 | 206 |
+| Late rate by region | Clustered bar chart | 900 | 206 | 348 | 206 |
+| Line | Rectangle | 884 | 206 | 1 | 464 |
+| 2 lines | Rectangle | 32 and 900 | 419 | 836 and 348 | 1 |
+| Seller table | Table | 32 | 428 | 836 | 248 |
+| Score by delivery timing | Clustered bar chart | 900 | 428 | 348 | 248 |
 
 **Late rate by month**
-- X-axis: `dim_date[month_label]`, 7.8 pt. Column y-axis: `Late Delivery Rate` (rename to `Late rate`). Line y-axis: `Late Rate, All Months Shown` (rename to `All months shown`). Tooltips: `Late Orders`, `Measured Deliveries`.
-- Title: `Late delivery rate by purchase month`. Subtitle: `Takeaway Peak Months`.
+- X-axis: `dim_date[month_label]`, 7.3 pt. Column y-axis: `Late Delivery Rate` (rename to `Late rate`). Line y-axis: `Late Rate, All Months Shown` (rename to `All months shown`). Tooltips: `Late Orders`, `Measured Deliveries`.
+- Title: `Takeaway Peak Months`. Subtitle: `% of orders late, by month of purchase. Red = 10% or more. Dashed line = overall rate. * = incomplete month.`
 - Filter on this visual: `is_trend_period` is 1. Sort by `month_label`, ascending.
-- Column colour rule on `Late Delivery Rate`: 0.1 or more red, below 0.1 teal.
-- Line: `#182230`, dashed, width 1, no markers.
-- Y-axis: on, minimum 0. Secondary y-axis, legend and data labels: off.
+- Column colour rule on `Late Delivery Rate`: 0.1 or more red, below 0.1 navy.
+- Line: `#59636F`, dashed, width 1, no markers.
+- Data labels: on for the columns, 8 pt, 1 decimal. Off for the line. Y-axis: minimum 0, then off. Secondary y-axis and legend: off.
 
 **Late rate by region**
-- Y-axis: `dim_location[region]`. X-axis: `Late Delivery Rate`. Tooltips: `Measured Deliveries`, `Average Delivery Days`.
-- Title: `Late delivery rate by customer region`. Subtitle: `Takeaway Late Region`.
-- Colour rule: the same as the monthly chart. Data labels: on, 1 decimal. X-axis: off. Sort by late rate, descending.
+- Y-axis: `dim_location[region]`. X-axis: `Late Delivery Rate`, axis off. Tooltips: `Measured Deliveries`, `Average Delivery Days`.
+- Title: `Takeaway Late Region`. Subtitle: `% of orders late, by customer region. Red = 10% or more.`
+- Colour rule: the same as the monthly chart. Data labels: on, 1 decimal. Sort by late rate, descending.
 
 **Seller table**
 - Columns: `seller_label` (Seller), `seller_state_code` (State), `Seller Measured Orders` (Orders), `Seller Late Rate` (Late rate), `Missed Shipping Limit Rate` (Shipped after limit), `Seller Review Score` (Review score).
-- Title: `Seller shipping performance`. Subtitle: `Sellers with 50 or more orders. Red = 20% or more shipped after the limit, or a review score below 3.50.`
+- Title: `Takeaway Late Sellers`. Subtitle: `Sellers with 50 or more orders. Red = 20% or more shipped after the limit, or a review score below 4.00.`
 - Filter on this visual: `Seller Measured Orders` is greater than or equal to 50. Small sellers can have extreme rates by chance.
-- Late rate: data bars on, `#F0CFCB`. Shipped after limit: font colour rule, red at 0.2 or more. Review score: font colour rule, red below 3.495.
-- Column widths: Seller 200, State 90, Orders 90, Late rate 180, Shipped after limit 140, Review score 110. Align the number columns to the right.
+- Shipped after limit: font colour rule, red at 0.2 or more. Review score: font colour rule, red below 3.995.
+- Column widths: 230, 80, 110, 110, 150, 125. Align the number columns to the right.
 - Totals: off. Sort by Late rate, descending.
 
 **Score by delivery timing**
 - Y-axis: `fact_orders[delivery_timing]`. X-axis: `Average Review Score`. Tooltips: `Reviewed Orders`.
-- Title: `Review score by days early or late`. Subtitle: `Takeaway Timing`.
-- Colour rule on `Late Delivery Rate`: 0.5 or more red, below 0.5 teal. Every group is either all late or all on time.
+- Title: `Takeaway Timing`. Subtitle: `Average review score by days early or late. Red = late.`
+- Colour rule on `Late Delivery Rate`: 0.5 or more red, below 0.5 navy. Every group is either all late or all on time.
 - Filter on this visual: `Measured Deliveries` is greater than or equal to 1.
 - X-axis: set the minimum to 0, then turn the axis off. Data labels: on, 2 decimals. Sort by `delivery_timing`, ascending.
 
-**Notes (K):**
-> Late = delivered after the promised date. 8 delivered orders have no delivery date and are not included. \* = incomplete month. The sentence about the three months ignores the Year filter.
+**Notes (O):**
+> Late = delivered after the promised date. 8 delivered orders have no delivery date and are not included. The peak months in the first title are fixed and ignore the Year filter.
+>
+> Late orders have lower scores, but this does not prove that lateness is the cause. Source: Brazilian E-Commerce Public Dataset by Olist, Kaggle (CC BY-NC-SA 4.0).
 
 ---
 
@@ -549,11 +571,11 @@ Then check that the filters work. Choose **Year = 2017** and **Region = Northeas
 
 | KPI | Expected value |
 |---|---:|
-| Total merchandise sales | R$706,771 |
+| Merchandise sales | R$706,771 |
 | Delivered orders | 4,346 |
-| Unique customers | 4,233 |
+| Unique customers (in the line under Delivered orders) | 4,233 |
 | Average review score | 3.99 |
-| On-time delivery rate | 89.0% |
+| Delivered on time | 89.0% |
 
 ### Step 16. Save and share
 
@@ -580,30 +602,38 @@ Then check that the filters work. Choose **Year = 2017** and **Region = Northeas
 
 ## 5. What was tested
 
-The finished project was opened and tested in Power BI Desktop 2.160.
+The data model was tested in Power BI Desktop 2.160. In December 2026 the pages were redesigned and tested again in version 2.161. The redesign did not change the formula of any metric.
+
+**After the redesign (version 2.161)**
 
 | Test | Result |
 |---|---|
-| Open the project | Opens without errors |
-| Refresh with the **Refresh now** button | All 9 tables load |
-| Save, close and open again | Opens with the data. No refresh needed. |
-| Data model | 15 active relationships, all in a single direction. 45 measures, no errors. |
-| All KPIs and chart values against SQL | 1,667 values compared, all match |
-| Takeaway sentences against SQL | 63 sentences compared with different filters, all match |
-| Year, Region and State filters | Cards checked on screen with 2018, Northeast, 2018 + Northeast, and the small state of Acre. The 2018 + Northeast cards match the data model. |
-| Filters on all pages | A filter chosen on one page also works on the others |
-| Clear filters button (Ctrl + click) | All filters go back to "All" |
-| Click a region on page 1, a category on page 2 and a month on page 3 | The cards and charts change. The cards on pages 2 and 3 match the data model. |
-| Fixed-period growth card | It does not change with the Year filter |
+| Open the project and load the data | All three pages open without errors |
+| 23 KPIs against SQL (step 15) | All match |
+| Chart titles and the lines under the KPIs against Python | 324 sentences compared with 12 filter choices, all match. One choice had no orders at all. |
+| Year and Region filters | Chosen on page 3 on screen. Page 1 used the same filters, and its cards match step 15. |
 | Layout | No overlapping charts and no cut text on the three pages with no filters |
+
+**Before the redesign (version 2.160)**
+
+| Test | Result |
+|---|---|
+| Save, close and open again | Opens with the data. No refresh needed. |
+| Data model | 15 active relationships, all in a single direction |
+| All KPIs and chart values against SQL | 1,667 values compared, all match |
+| State filter | Checked with the small state of Acre |
+| Clear filters button (Ctrl + click) | All filters go back to "All" |
+| Click a category on page 2 and a month on page 3 | The cards and charts change |
+| Fixed-period growth card | It does not change with the Year filter |
 | Project in another folder | Works after changing only DataFolder in the project file |
 
 The first test found one mistake, which is now fixed. "Late Rate, Limit Met" first counted blank values as zero, because `= 0` in DAX also matches blanks. The measure now uses `== 0`.
 
 **Not tested:**
+- Clicking the page tabs and Clear filters on the new pages. They use the same button type as before.
 - Saving the project as a PBIX file and opening it again
 - Changing **DataFolder** in the Edit parameters window. The test changed it in the project file.
-- Every chart and every small state. One chart or table was clicked on each page. With a very small state, the seller table can be empty, because no seller has 50 orders there.
+- Every chart and every small state. With a very small state, the seller table can be empty, because no seller has 50 orders there.
 - Other computers and screen sizes
 - The Power BI Service. There is no phone layout.
 - Steps 1 to 16 were not clicked by hand. Some menu names may be a little different on your screen.
